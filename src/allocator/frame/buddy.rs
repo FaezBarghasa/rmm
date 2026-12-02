@@ -470,7 +470,7 @@ impl<A: Arch> FrameCache<A> {
     pub fn new(allocator: &mut BuddyAllocator<A>, node_id: u32) -> Self {
         Self {
             allocator,
-            cache: [PhysicalAddress::new(0); 64], // Using literal instead of Self::CACHE_SIZE
+            cache: [PhysicalAddress::new(0); Self::CACHE_SIZE],
             count: 0,
             node_id,
         }
@@ -501,7 +501,11 @@ impl<A: Arch> FrameAllocator for FrameCache<A> {
             }
             // Refill
             let allocated = unsafe {
-                (*self.allocator).allocate_batch(count, &mut self.cache, Some(self.node_id))
+                (*self.allocator).allocate_batch(
+                    count,
+                    &mut self.cache[..Self::REFILL_BATCH],
+                    Some(self.node_id),
+                )
             };
             if allocated > 0 {
                 self.count = allocated - 1;
@@ -641,15 +645,17 @@ mod tests {
         let mut buddy =
             unsafe { BuddyAllocator::<TestArch>::new(bump).expect("failed to create buddy") };
 
+        let mut cache = FrameCache::new(&mut buddy, 0);
+
         // Warmup
-        let _ = unsafe { buddy.allocate(FrameCount::new(1)) };
+        let _ = unsafe { cache.allocate(FrameCount::new(1)) };
 
         let iterations = 100_000;
         let start = Instant::now();
         for _ in 0..iterations {
-            let frame = unsafe { buddy.allocate(FrameCount::new(1)).expect("OOM in bench") };
+            let frame = unsafe { cache.allocate(FrameCount::new(1)).expect("OOM in bench") };
             unsafe {
-                buddy.free(frame, FrameCount::new(1));
+                cache.free(frame, FrameCount::new(1));
             }
         }
         let elapsed = start.elapsed();
