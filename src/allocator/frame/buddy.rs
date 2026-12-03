@@ -470,7 +470,7 @@ impl<A: Arch> FrameCache<A> {
     pub fn new(allocator: &mut BuddyAllocator<A>, node_id: u32) -> Self {
         Self {
             allocator,
-            cache: [PhysicalAddress::new(0); Self::CACHE_SIZE],
+            cache: [PhysicalAddress::new(0); 64],
             count: 0,
             node_id,
         }
