@@ -463,8 +463,7 @@ pub struct FrameCache<A: Arch> {
 unsafe impl<A: Arch> Send for FrameCache<A> {}
 
 impl<A: Arch> FrameCache<A> {
-    /// Cache high/low water marks for batch operations
-    const CACHE_SIZE: usize = 64;
+    /// Cache low-water refill batch size
     const REFILL_BATCH: usize = 32; // Refill half the cache at a time
 
     pub fn new(allocator: &mut BuddyAllocator<A>, node_id: u32) -> Self {
