@@ -1,0 +1,5233 @@
+{
+  "project_name": "rmm",
+  "root_path": "/home/jrad/RustroverProjects/redoxos/rmm",
+  "files": {
+    "src/allocator/frame/buddy.rs": {
+      "relative_path": "src/allocator/frame/buddy.rs",
+      "language": "rust",
+      "size_bytes": 27307,
+      "line_count": 780,
+      "content_hash": "62e5ea7fce7451209f1cf1fd827505d1be49cd12335e2242d6d2418edd6d1d78",
+      "symbols": [
+        {
+          "name": "FragmentationStats",
+          "qualified_name": "FragmentationStats",
+          "kind": "struct",
+          "start_line": 13,
+          "end_line": 22,
+          "signature": "pub struct FragmentationStats {"
+        },
+        {
+          "name": "BuddyEntry",
+          "qualified_name": "BuddyEntry",
+          "kind": "struct",
+          "start_line": 25,
+          "end_line": 35,
+          "signature": "struct BuddyEntry<A> {"
+        },
+        {
+          "name": "pages",
+          "qualified_name": "impl BuddyEntry<A>::pages",
+          "kind": "method",
+          "start_line": 39,
+          "end_line": 41,
+          "signature": "fn pages(&self) -> usize {"
+        },
+        {
+          "name": "usage_words",
+          "qualified_name": "impl BuddyEntry<A>::usage_words",
+          "kind": "method",
+          "start_line": 43,
+          "end_line": 50,
+          "signature": "fn usage_words(&self) -> usize {"
+        },
+        {
+          "name": "usage_addr",
+          "qualified_name": "impl BuddyEntry<A>::usage_addr",
+          "kind": "method",
+          "start_line": 52,
+          "end_line": 55,
+          "signature": "unsafe fn usage_addr(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "BuddyAllocator",
+          "qualified_name": "BuddyAllocator",
+          "kind": "struct",
+          "start_line": 58,
+          "end_line": 61,
+          "signature": "pub struct BuddyAllocator<A> {"
+        },
+        {
+          "name": "BUDDY_ENTRIES",
+          "qualified_name": "impl BuddyAllocator<A>::BUDDY_ENTRIES",
+          "kind": "constant",
+          "start_line": 67,
+          "end_line": 67,
+          "signature": "const BUDDY_ENTRIES: usize = A::PAGE_SIZE / mem::size_of::<BuddyEntry<A>>();"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl BuddyAllocator<A>::new",
+          "kind": "method",
+          "start_line": 69,
+          "end_line": 168,
+          "signature": "pub unsafe fn new(mut bump_allocator: BumpAllocator<A>) -> Option<Self> {"
+        },
+        {
+          "name": "allocate_preferred",
+          "qualified_name": "impl BuddyAllocator<A>::allocate_preferred",
+          "kind": "method",
+          "start_line": 170,
+          "end_line": 306,
+          "signature": "pub unsafe fn allocate_preferred("
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl BuddyAllocator<A>::allocate",
+          "kind": "method",
+          "start_line": 308,
+          "end_line": 310,
+          "signature": "pub unsafe fn allocate(&mut self, count: FrameCount) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl BuddyAllocator<A>::free",
+          "kind": "method",
+          "start_line": 312,
+          "end_line": 353,
+          "signature": "pub unsafe fn free(&mut self, base: PhysicalAddress, count: FrameCount) {"
+        },
+        {
+          "name": "usage",
+          "qualified_name": "impl BuddyAllocator<A>::usage",
+          "kind": "method",
+          "start_line": 355,
+          "end_line": 369,
+          "signature": "pub unsafe fn usage(&self) -> FrameUsage {"
+        },
+        {
+          "name": "allocate_batch",
+          "qualified_name": "impl BuddyAllocator<A>::allocate_batch",
+          "kind": "method",
+          "start_line": 371,
+          "end_line": 387,
+          "signature": "pub unsafe fn allocate_batch("
+        },
+        {
+          "name": "free_batch",
+          "qualified_name": "impl BuddyAllocator<A>::free_batch",
+          "kind": "method",
+          "start_line": 389,
+          "end_line": 393,
+          "signature": "pub unsafe fn free_batch(&mut self, frames: &[PhysicalAddress], count: FrameCount) {"
+        },
+        {
+          "name": "allocate_huge_2mb",
+          "qualified_name": "impl BuddyAllocator<A>::allocate_huge_2mb",
+          "kind": "method",
+          "start_line": 398,
+          "end_line": 403,
+          "signature": "pub unsafe fn allocate_huge_2mb("
+        },
+        {
+          "name": "allocate_huge_1gb",
+          "qualified_name": "impl BuddyAllocator<A>::allocate_huge_1gb",
+          "kind": "method",
+          "start_line": 409,
+          "end_line": 414,
+          "signature": "pub unsafe fn allocate_huge_1gb("
+        },
+        {
+          "name": "fragmentation_stats",
+          "qualified_name": "impl BuddyAllocator<A>::fragmentation_stats",
+          "kind": "method",
+          "start_line": 417,
+          "end_line": 435,
+          "signature": "pub fn fragmentation_stats(&self) -> FragmentationStats {"
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl FrameAllocator for BuddyAllocator<A>::allocate",
+          "kind": "method",
+          "start_line": 439,
+          "end_line": 441,
+          "signature": "unsafe fn allocate(&mut self, count: FrameCount) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl FrameAllocator for BuddyAllocator<A>::free",
+          "kind": "method",
+          "start_line": 443,
+          "end_line": 445,
+          "signature": "unsafe fn free(&mut self, base: PhysicalAddress, count: FrameCount) {"
+        },
+        {
+          "name": "usage",
+          "qualified_name": "impl FrameAllocator for BuddyAllocator<A>::usage",
+          "kind": "method",
+          "start_line": 447,
+          "end_line": 449,
+          "signature": "unsafe fn usage(&self) -> FrameUsage {"
+        },
+        {
+          "name": "FrameCache",
+          "qualified_name": "FrameCache",
+          "kind": "struct",
+          "start_line": 456,
+          "end_line": 461,
+          "signature": "pub struct FrameCache<A: Arch> {"
+        },
+        {
+          "name": "REFILL_BATCH",
+          "qualified_name": "impl FrameCache<A>::REFILL_BATCH",
+          "kind": "constant",
+          "start_line": 467,
+          "end_line": 467,
+          "signature": "const REFILL_BATCH: usize = 32;"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl FrameCache<A>::new",
+          "kind": "method",
+          "start_line": 469,
+          "end_line": 476,
+          "signature": "pub fn new(allocator: &mut BuddyAllocator<A>, node_id: u32) -> Self {"
+        },
+        {
+          "name": "cached_count",
+          "qualified_name": "impl FrameCache<A>::cached_count",
+          "kind": "method",
+          "start_line": 479,
+          "end_line": 481,
+          "signature": "pub fn cached_count(&self) -> usize {"
+        },
+        {
+          "name": "flush",
+          "qualified_name": "impl FrameCache<A>::flush",
+          "kind": "method",
+          "start_line": 484,
+          "end_line": 491,
+          "signature": "pub fn flush(&mut self) {"
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl FrameAllocator for FrameCache<A>::allocate",
+          "kind": "method",
+          "start_line": 495,
+          "end_line": 517,
+          "signature": "unsafe fn allocate(&mut self, count: FrameCount) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl FrameAllocator for FrameCache<A>::free",
+          "kind": "method",
+          "start_line": 519,
+          "end_line": 534,
+          "signature": "unsafe fn free(&mut self, address: PhysicalAddress, count: FrameCount) {"
+        },
+        {
+          "name": "usage",
+          "qualified_name": "impl FrameAllocator for FrameCache<A>::usage",
+          "kind": "method",
+          "start_line": 536,
+          "end_line": 538,
+          "signature": "unsafe fn usage(&self) -> FrameUsage {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 542,
+          "end_line": 780,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "TestArch",
+          "qualified_name": "TestArch",
+          "kind": "struct",
+          "start_line": 549,
+          "end_line": 549,
+          "signature": "struct TestArch;"
+        },
+        {
+          "name": "TEST_MEMORY_SIZE",
+          "qualified_name": "TEST_MEMORY_SIZE",
+          "kind": "constant",
+          "start_line": 551,
+          "end_line": 551,
+          "signature": "const TEST_MEMORY_SIZE: usize = 64 * 1024 * 1024;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for TestArch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 560,
+          "end_line": 560,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for TestArch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 561,
+          "end_line": 561,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for TestArch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 562,
+          "end_line": 562,
+          "signature": "const PAGE_LEVELS: usize = 4;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for TestArch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 563,
+          "end_line": 563,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 48;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 565,
+          "end_line": 565,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 566,
+          "end_line": 566,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 567,
+          "end_line": 567,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 568,
+          "end_line": 568,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 569,
+          "end_line": 569,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 570,
+          "end_line": 570,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 571,
+          "end_line": 571,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 572,
+          "end_line": 572,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 573,
+          "end_line": 573,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 574,
+          "end_line": 574,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 575,
+          "end_line": 575,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for TestArch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 576,
+          "end_line": 576,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 0;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for TestArch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 577,
+          "end_line": 577,
+          "signature": "const PHYS_OFFSET: usize = 0;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for TestArch::init",
+          "kind": "method",
+          "start_line": 579,
+          "end_line": 581,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for TestArch::invalidate",
+          "kind": "method",
+          "start_line": 582,
+          "end_line": 582,
+          "signature": "unsafe fn invalidate(_address: VirtualAddress) {}"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for TestArch::table",
+          "kind": "method",
+          "start_line": 583,
+          "end_line": 585,
+          "signature": "unsafe fn table(_table_kind: crate::TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for TestArch::set_table",
+          "kind": "method",
+          "start_line": 586,
+          "end_line": 586,
+          "signature": "unsafe fn set_table(_table_kind: crate::TableKind, _address: PhysicalAddress) {}"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for TestArch::virt_is_valid",
+          "kind": "method",
+          "start_line": 587,
+          "end_line": 589,
+          "signature": "fn virt_is_valid(_address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "phys_to_virt",
+          "qualified_name": "impl Arch for TestArch::phys_to_virt",
+          "kind": "method",
+          "start_line": 591,
+          "end_line": 596,
+          "signature": "unsafe fn phys_to_virt(phys: PhysicalAddress) -> VirtualAddress {"
+        },
+        {
+          "name": "write_bytes",
+          "qualified_name": "impl Arch for TestArch::write_bytes",
+          "kind": "method",
+          "start_line": 598,
+          "end_line": 600,
+          "signature": "unsafe fn write_bytes(address: VirtualAddress, value: u8, count: usize) {"
+        },
+        {
+          "name": "test_buddy_allocator",
+          "qualified_name": "test_buddy_allocator",
+          "kind": "function",
+          "start_line": 604,
+          "end_line": 631,
+          "signature": "fn test_buddy_allocator() {"
+        },
+        {
+          "name": "test_buddy_performance",
+          "qualified_name": "test_buddy_performance",
+          "kind": "function",
+          "start_line": 634,
+          "end_line": 682,
+          "signature": "fn test_buddy_performance() {"
+        },
+        {
+          "name": "test_buddy_preferred_node",
+          "qualified_name": "test_buddy_preferred_node",
+          "kind": "function",
+          "start_line": 685,
+          "end_line": 730,
+          "signature": "fn test_buddy_preferred_node() {"
+        },
+        {
+          "name": "test_fragmentation_stats",
+          "qualified_name": "test_fragmentation_stats",
+          "kind": "function",
+          "start_line": 733,
+          "end_line": 754,
+          "signature": "fn test_fragmentation_stats() {"
+        },
+        {
+          "name": "test_huge_page_2mb",
+          "qualified_name": "test_huge_page_2mb",
+          "kind": "function",
+          "start_line": 757,
+          "end_line": 779,
+          "signature": "fn test_huge_page_2mb() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.019451542Z"
+    },
+    "src/arch/x86_64.rs": {
+      "relative_path": "src/arch/x86_64.rs",
+      "language": "rust",
+      "size_bytes": 3853,
+      "line_count": 108,
+      "content_hash": "b8a5f784b2fb1bf11346a4fd66e2e5a7e8aec7e0c8ddb6df25db5087d1b3016a",
+      "symbols": [
+        {
+          "name": "X8664Arch",
+          "qualified_name": "X8664Arch",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "pub struct X8664Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for X8664Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for X8664Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for X8664Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "const PAGE_LEVELS: usize = 4;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 13,
+          "end_line": 13,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 40;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 14,
+          "end_line": 14,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 15,
+          "end_line": 15,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READWRITE;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 16,
+          "end_line": 16,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 18,
+          "end_line": 18,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 19,
+          "end_line": 19,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 2;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 8;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 1 << 63;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 1 << 7;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for X8664Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 7;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for X8664Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const PHYS_OFFSET: usize = Self::PAGE_NEGATIVE_MASK + (Self::PAGE_ADDRESS_SIZE >> 1) as usize;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for X8664Arch::init",
+          "kind": "method",
+          "start_line": 30,
+          "end_line": 33,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for X8664Arch::invalidate",
+          "kind": "method",
+          "start_line": 36,
+          "end_line": 40,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for X8664Arch::table",
+          "kind": "method",
+          "start_line": 43,
+          "end_line": 49,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for X8664Arch::set_table",
+          "kind": "method",
+          "start_line": 52,
+          "end_line": 56,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for X8664Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 58,
+          "end_line": 65,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 69,
+          "end_line": 108,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 74,
+          "end_line": 90,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 92,
+          "end_line": 107,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 93,
+          "end_line": 95,
+          "signature": "fn yes(address: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 96,
+          "end_line": 98,
+          "signature": "fn no(address: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.009628885Z"
+    },
+    "src/arch/aarch64.rs": {
+      "relative_path": "src/arch/aarch64.rs",
+      "language": "rust",
+      "size_bytes": 4546,
+      "line_count": 140,
+      "content_hash": "de44a664d134958051fc517d52e4b34c548ae9bb5c025020912f60fd73a03afd",
+      "symbols": [
+        {
+          "name": "AArch64Arch",
+          "qualified_name": "AArch64Arch",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "pub struct AArch64Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for AArch64Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for AArch64Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for AArch64Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "const PAGE_LEVELS: usize = 4;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 15,
+          "end_line": 15,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 48;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 16,
+          "end_line": 19,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 1 << 7;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 6;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0b11 << 53;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 32,
+          "end_line": 32,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 33,
+          "end_line": 33,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 34,
+          "end_line": 34,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 1 << 11;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 35,
+          "end_line": 35,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for AArch64Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 55;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for AArch64Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 39,
+          "end_line": 39,
+          "signature": "const PHYS_OFFSET: usize = 0xFFFF_8000_0000_0000;"
+        },
+        {
+          "name": "flags_to_huge",
+          "qualified_name": "impl Arch for AArch64Arch::flags_to_huge",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 44,
+          "signature": "fn flags_to_huge(flags: usize) -> usize {"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for AArch64Arch::init",
+          "kind": "method",
+          "start_line": 46,
+          "end_line": 50,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for AArch64Arch::invalidate",
+          "kind": "method",
+          "start_line": 53,
+          "end_line": 62,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for AArch64Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 65,
+          "end_line": 76,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for AArch64Arch::table",
+          "kind": "method",
+          "start_line": 79,
+          "end_line": 92,
+          "signature": "unsafe fn table(table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for AArch64Arch::set_table",
+          "kind": "method",
+          "start_line": 95,
+          "end_line": 107,
+          "signature": "unsafe fn set_table(table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for AArch64Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 109,
+          "end_line": 114,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 118,
+          "end_line": 140,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 123,
+          "end_line": 139,
+          "signature": "fn constants() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.012480815Z"
+    },
+    "src/page/flags.rs": {
+      "relative_path": "src/page/flags.rs",
+      "language": "rust",
+      "size_bytes": 4679,
+      "line_count": 162,
+      "content_hash": "ec9e2497fa84ce3b55ecf4eb1d4064a21aa99dbb29619dee573ab197d6251d13",
+      "symbols": [
+        {
+          "name": "PageFlags",
+          "qualified_name": "PageFlags",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 9,
+          "signature": "pub struct PageFlags<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageFlags<A>::new",
+          "kind": "method",
+          "start_line": 13,
+          "end_line": 23,
+          "signature": "pub fn new() -> Self {"
+        },
+        {
+          "name": "new_table",
+          "qualified_name": "impl PageFlags<A>::new_table",
+          "kind": "method",
+          "start_line": 26,
+          "end_line": 33,
+          "signature": "pub fn new_table() -> Self {"
+        },
+        {
+          "name": "from_data",
+          "qualified_name": "impl PageFlags<A>::from_data",
+          "kind": "method",
+          "start_line": 36,
+          "end_line": 41,
+          "signature": "pub unsafe fn from_data(data: usize) -> Self {"
+        },
+        {
+          "name": "data",
+          "qualified_name": "impl PageFlags<A>::data",
+          "kind": "method",
+          "start_line": 44,
+          "end_line": 46,
+          "signature": "pub fn data(&self) -> usize {"
+        },
+        {
+          "name": "custom_flag",
+          "qualified_name": "impl PageFlags<A>::custom_flag",
+          "kind": "method",
+          "start_line": 50,
+          "end_line": 57,
+          "signature": "pub fn custom_flag(mut self, flag: usize, value: bool) -> Self {"
+        },
+        {
+          "name": "write_combining",
+          "qualified_name": "impl PageFlags<A>::write_combining",
+          "kind": "method",
+          "start_line": 61,
+          "end_line": 63,
+          "signature": "pub fn write_combining(self, value: bool) -> Self {"
+        },
+        {
+          "name": "has_flag",
+          "qualified_name": "impl PageFlags<A>::has_flag",
+          "kind": "method",
+          "start_line": 66,
+          "end_line": 68,
+          "signature": "pub fn has_flag(&self, flag: usize) -> bool {"
+        },
+        {
+          "name": "has_present",
+          "qualified_name": "impl PageFlags<A>::has_present",
+          "kind": "method",
+          "start_line": 71,
+          "end_line": 73,
+          "signature": "pub fn has_present(&self) -> bool {"
+        },
+        {
+          "name": "user",
+          "qualified_name": "impl PageFlags<A>::user",
+          "kind": "method",
+          "start_line": 77,
+          "end_line": 79,
+          "signature": "pub fn user(self, value: bool) -> Self {"
+        },
+        {
+          "name": "has_user",
+          "qualified_name": "impl PageFlags<A>::has_user",
+          "kind": "method",
+          "start_line": 82,
+          "end_line": 84,
+          "signature": "pub fn has_user(&self) -> bool {"
+        },
+        {
+          "name": "write",
+          "qualified_name": "impl PageFlags<A>::write",
+          "kind": "method",
+          "start_line": 88,
+          "end_line": 97,
+          "signature": "pub fn write(self, value: bool) -> Self {"
+        },
+        {
+          "name": "has_write",
+          "qualified_name": "impl PageFlags<A>::has_write",
+          "kind": "method",
+          "start_line": 100,
+          "end_line": 103,
+          "signature": "pub fn has_write(&self) -> bool {"
+        },
+        {
+          "name": "huge",
+          "qualified_name": "impl PageFlags<A>::huge",
+          "kind": "method",
+          "start_line": 107,
+          "end_line": 115,
+          "signature": "pub fn huge(self, value: bool) -> Self {"
+        },
+        {
+          "name": "has_huge",
+          "qualified_name": "impl PageFlags<A>::has_huge",
+          "kind": "method",
+          "start_line": 118,
+          "end_line": 120,
+          "signature": "pub fn has_huge(&self) -> bool {"
+        },
+        {
+          "name": "execute",
+          "qualified_name": "impl PageFlags<A>::execute",
+          "kind": "method",
+          "start_line": 124,
+          "end_line": 129,
+          "signature": "pub fn execute(self, value: bool) -> Self {"
+        },
+        {
+          "name": "has_execute",
+          "qualified_name": "impl PageFlags<A>::has_execute",
+          "kind": "method",
+          "start_line": 132,
+          "end_line": 135,
+          "signature": "pub fn has_execute(&self) -> bool {"
+        },
+        {
+          "name": "global",
+          "qualified_name": "impl PageFlags<A>::global",
+          "kind": "method",
+          "start_line": 139,
+          "end_line": 143,
+          "signature": "pub fn global(self, value: bool) -> Self {"
+        },
+        {
+          "name": "is_global",
+          "qualified_name": "impl PageFlags<A>::is_global",
+          "kind": "method",
+          "start_line": 146,
+          "end_line": 149,
+          "signature": "pub fn is_global(&self) -> bool {"
+        },
+        {
+          "name": "fmt",
+          "qualified_name": "impl fmt::Debug for PageFlags<A>::fmt",
+          "kind": "method",
+          "start_line": 153,
+          "end_line": 161,
+          "signature": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.007564144Z"
+    },
+    "src/arch/riscv64/sv57.rs": {
+      "relative_path": "src/arch/riscv64/sv57.rs",
+      "language": "rust",
+      "size_bytes": 6483,
+      "line_count": 173,
+      "content_hash": "2c169fd820e854696e15c58afce96a93c932761d45380c8e2cd706f4589e80f6",
+      "symbols": [
+        {
+          "name": "RiscV64Sv57Arch",
+          "qualified_name": "RiscV64Sv57Arch",
+          "kind": "struct",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "pub struct RiscV64Sv57Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const PAGE_LEVELS: usize = 5;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 44;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = 10;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READONLY;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 30,
+          "end_line": 30,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 3 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 32,
+          "end_line": 32,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 4;"
+        },
+        {
+          "name": "ENTRY_FLAG_TABLE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_TABLE_USER",
+          "kind": "constant",
+          "start_line": 33,
+          "end_line": 33,
+          "signature": "const ENTRY_FLAG_TABLE_USER: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 34,
+          "end_line": 34,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 35,
+          "end_line": 35,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 1 << 3;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 36,
+          "end_line": 36,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 5;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 38,
+          "end_line": 38,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 40,
+          "end_line": 40,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 8;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 44,
+          "end_line": 44,
+          "signature": "const PHYS_OFFSET: usize = 0xFF00_0000_0000_0000;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::init",
+          "kind": "method",
+          "start_line": 46,
+          "end_line": 50,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::invalidate",
+          "kind": "method",
+          "start_line": 53,
+          "end_line": 58,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 61,
+          "end_line": 66,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::table",
+          "kind": "method",
+          "start_line": 69,
+          "end_line": 76,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::set_table",
+          "kind": "method",
+          "start_line": 79,
+          "end_line": 96,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for RiscV64Sv57Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 98,
+          "end_line": 107,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 111,
+          "end_line": 173,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 116,
+          "end_line": 131,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 134,
+          "end_line": 172,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 138,
+          "end_line": 144,
+          "signature": "fn yes(addr: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 147,
+          "end_line": 153,
+          "signature": "fn no(addr: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.011440727Z"
+    },
+    "src/page/flush.rs": {
+      "relative_path": "src/page/flush.rs",
+      "language": "rust",
+      "size_bytes": 1673,
+      "line_count": 74,
+      "content_hash": "d8aca97f4117eb91be22f69053d19649afd7abcb380403769bce7daaab0401f5",
+      "symbols": [
+        {
+          "name": "Flusher",
+          "qualified_name": "Flusher",
+          "kind": "trait",
+          "start_line": 5,
+          "end_line": 7,
+          "signature": "pub trait Flusher<A> {"
+        },
+        {
+          "name": "PageFlush",
+          "qualified_name": "PageFlush",
+          "kind": "struct",
+          "start_line": 10,
+          "end_line": 13,
+          "signature": "pub struct PageFlush<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageFlush<A>::new",
+          "kind": "method",
+          "start_line": 16,
+          "end_line": 21,
+          "signature": "pub fn new(virt: VirtualAddress) -> Self {"
+        },
+        {
+          "name": "flush",
+          "qualified_name": "impl PageFlush<A>::flush",
+          "kind": "method",
+          "start_line": 23,
+          "end_line": 27,
+          "signature": "pub fn flush(self) {"
+        },
+        {
+          "name": "ignore",
+          "qualified_name": "impl PageFlush<A>::ignore",
+          "kind": "method",
+          "start_line": 29,
+          "end_line": 31,
+          "signature": "pub unsafe fn ignore(self) {"
+        },
+        {
+          "name": "PageFlushAll",
+          "qualified_name": "PageFlushAll",
+          "kind": "struct",
+          "start_line": 36,
+          "end_line": 38,
+          "signature": "pub struct PageFlushAll<A: Arch> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageFlushAll<A>::new",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 45,
+          "signature": "pub fn new() -> Self {"
+        },
+        {
+          "name": "flush",
+          "qualified_name": "impl PageFlushAll<A>::flush",
+          "kind": "method",
+          "start_line": 47,
+          "end_line": 47,
+          "signature": "pub fn flush(self) {}"
+        },
+        {
+          "name": "ignore",
+          "qualified_name": "impl PageFlushAll<A>::ignore",
+          "kind": "method",
+          "start_line": 49,
+          "end_line": 51,
+          "signature": "pub unsafe fn ignore(self) {"
+        },
+        {
+          "name": "drop",
+          "qualified_name": "impl Drop for PageFlushAll<A>::drop",
+          "kind": "method",
+          "start_line": 54,
+          "end_line": 58,
+          "signature": "fn drop(&mut self) {"
+        },
+        {
+          "name": "consume",
+          "qualified_name": "impl Flusher<A> for PageFlushAll<A>::consume",
+          "kind": "method",
+          "start_line": 61,
+          "end_line": 65,
+          "signature": "fn consume(&mut self, flush: PageFlush<A>) {"
+        },
+        {
+          "name": "consume",
+          "qualified_name": "impl Flusher<A> for &mut T::consume",
+          "kind": "method",
+          "start_line": 68,
+          "end_line": 70,
+          "signature": "fn consume(&mut self, flush: PageFlush<A>) {"
+        },
+        {
+          "name": "consume",
+          "qualified_name": "impl Flusher<A> for ()::consume",
+          "kind": "method",
+          "start_line": 73,
+          "end_line": 73,
+          "signature": "fn consume(&mut self, _: PageFlush<A>) {}"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.007806356Z"
+    },
+    "src/simd.rs": {
+      "relative_path": "src/simd.rs",
+      "language": "rust",
+      "size_bytes": 6837,
+      "line_count": 234,
+      "content_hash": "525389e436986d383beb15d63ad1e93fd6c8e3b63b7e6ee749ec5ef3bcebef3c",
+      "symbols": [
+        {
+          "name": "SimdCapabilities",
+          "qualified_name": "SimdCapabilities",
+          "kind": "struct",
+          "start_line": 16,
+          "end_line": 27,
+          "signature": "pub struct SimdCapabilities {"
+        },
+        {
+          "name": "detect",
+          "qualified_name": "impl SimdCapabilities::detect",
+          "kind": "method",
+          "start_line": 36,
+          "end_line": 46,
+          "signature": "pub fn detect() -> Self {"
+        },
+        {
+          "name": "detect",
+          "qualified_name": "impl SimdCapabilities::detect",
+          "kind": "method",
+          "start_line": 49,
+          "end_line": 57,
+          "signature": "pub fn detect() -> Self {"
+        },
+        {
+          "name": "detect",
+          "qualified_name": "impl SimdCapabilities::detect",
+          "kind": "method",
+          "start_line": 60,
+          "end_line": 68,
+          "signature": "pub fn detect() -> Self {"
+        },
+        {
+          "name": "detect",
+          "qualified_name": "impl SimdCapabilities::detect",
+          "kind": "method",
+          "start_line": 75,
+          "end_line": 83,
+          "signature": "pub fn detect() -> Self {"
+        },
+        {
+          "name": "has_simd",
+          "qualified_name": "impl SimdCapabilities::has_simd",
+          "kind": "method",
+          "start_line": 86,
+          "end_line": 88,
+          "signature": "pub fn has_simd(&self) -> bool {"
+        },
+        {
+          "name": "find_first_set_bit",
+          "qualified_name": "find_first_set_bit",
+          "kind": "function",
+          "start_line": 96,
+          "end_line": 105,
+          "signature": "pub fn find_first_set_bit(bitmap: &[u64]) -> Option<usize> {"
+        },
+        {
+          "name": "find_first_zero_range",
+          "qualified_name": "find_first_zero_range",
+          "kind": "function",
+          "start_line": 112,
+          "end_line": 168,
+          "signature": "pub fn find_first_zero_range(bitmap: &[u64], count: usize) -> Option<usize> {"
+        },
+        {
+          "name": "zero_page",
+          "qualified_name": "zero_page",
+          "kind": "function",
+          "start_line": 174,
+          "end_line": 178,
+          "signature": "pub fn zero_page(page: &mut [u8; 4096]) {"
+        },
+        {
+          "name": "count_set_bits",
+          "qualified_name": "count_set_bits",
+          "kind": "function",
+          "start_line": 182,
+          "end_line": 184,
+          "signature": "pub fn count_set_bits(bitmap: &[u64]) -> usize {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 187,
+          "end_line": 234,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "test_find_first_set_bit",
+          "qualified_name": "test_find_first_set_bit",
+          "kind": "function",
+          "start_line": 191,
+          "end_line": 200,
+          "signature": "fn test_find_first_set_bit() {"
+        },
+        {
+          "name": "test_find_first_zero_range",
+          "qualified_name": "test_find_first_zero_range",
+          "kind": "function",
+          "start_line": 203,
+          "end_line": 218,
+          "signature": "fn test_find_first_zero_range() {"
+        },
+        {
+          "name": "test_count_set_bits",
+          "qualified_name": "test_count_set_bits",
+          "kind": "function",
+          "start_line": 221,
+          "end_line": 226,
+          "signature": "fn test_count_set_bits() {"
+        },
+        {
+          "name": "test_simd_detect",
+          "qualified_name": "test_simd_detect",
+          "kind": "function",
+          "start_line": 229,
+          "end_line": 233,
+          "signature": "fn test_simd_detect() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.004158924Z"
+    },
+    "src/main.rs": {
+      "relative_path": "src/main.rs",
+      "language": "rust",
+      "size_bytes": 9639,
+      "line_count": 311,
+      "content_hash": "22ae794bb7241a8fc3aa728fb735da318807556427bf2207ea69ca395915de6c",
+      "symbols": [
+        {
+          "name": "format_size",
+          "qualified_name": "format_size",
+          "kind": "function",
+          "start_line": 10,
+          "end_line": 22,
+          "signature": "pub fn format_size(size: usize) -> String {"
+        },
+        {
+          "name": "dump_tables",
+          "qualified_name": "dump_tables",
+          "kind": "function",
+          "start_line": 25,
+          "end_line": 47,
+          "signature": "unsafe fn dump_tables<A: Arch>(table: PageTable<A>) {"
+        },
+        {
+          "name": "SlabNode",
+          "qualified_name": "SlabNode",
+          "kind": "struct",
+          "start_line": 49,
+          "end_line": 53,
+          "signature": "pub struct SlabNode<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl SlabNode<A>::new",
+          "kind": "method",
+          "start_line": 56,
+          "end_line": 62,
+          "signature": "pub fn new(next: PhysicalAddress, count: usize) -> Self {"
+        },
+        {
+          "name": "empty",
+          "qualified_name": "impl SlabNode<A>::empty",
+          "kind": "method",
+          "start_line": 64,
+          "end_line": 66,
+          "signature": "pub fn empty() -> Self {"
+        },
+        {
+          "name": "insert",
+          "qualified_name": "impl SlabNode<A>::insert",
+          "kind": "method",
+          "start_line": 68,
+          "end_line": 75,
+          "signature": "pub unsafe fn insert(&mut self, phys: PhysicalAddress) {"
+        },
+        {
+          "name": "remove",
+          "qualified_name": "impl SlabNode<A>::remove",
+          "kind": "method",
+          "start_line": 77,
+          "end_line": 89,
+          "signature": "pub unsafe fn remove(&mut self) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "SlabAllocator",
+          "qualified_name": "SlabAllocator",
+          "kind": "struct",
+          "start_line": 92,
+          "end_line": 96,
+          "signature": "pub struct SlabAllocator<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl SlabAllocator<A>::new",
+          "kind": "method",
+          "start_line": 99,
+          "end_line": 126,
+          "signature": "pub unsafe fn new(areas: &'static [MemoryArea], offset: usize) -> Self {"
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl SlabAllocator<A>::allocate",
+          "kind": "method",
+          "start_line": 128,
+          "end_line": 142,
+          "signature": "pub unsafe fn allocate(&mut self, size: usize) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl SlabAllocator<A>::free",
+          "kind": "method",
+          "start_line": 146,
+          "end_line": 159,
+          "signature": "pub unsafe fn free(&mut self, mut base: PhysicalAddress, mut size: usize) {"
+        },
+        {
+          "name": "remaining",
+          "qualified_name": "impl SlabAllocator<A>::remaining",
+          "kind": "method",
+          "start_line": 161,
+          "end_line": 169,
+          "signature": "pub unsafe fn remaining(&mut self) -> usize {"
+        },
+        {
+          "name": "new_tables",
+          "qualified_name": "new_tables",
+          "kind": "function",
+          "start_line": 172,
+          "end_line": 268,
+          "signature": "unsafe fn new_tables<A: Arch>(areas: &'static [MemoryArea]) {"
+        },
+        {
+          "name": "inner",
+          "qualified_name": "inner",
+          "kind": "function",
+          "start_line": 270,
+          "end_line": 305,
+          "signature": "unsafe fn inner<A: Arch>() {"
+        },
+        {
+          "name": "main",
+          "qualified_name": "main",
+          "kind": "function",
+          "start_line": 307,
+          "end_line": 311,
+          "signature": "fn main() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.005269064Z"
+    },
+    "src/arch/emulate.rs": {
+      "relative_path": "src/arch/emulate.rs",
+      "language": "rust",
+      "size_bytes": 14929,
+      "line_count": 416,
+      "content_hash": "3138d70e517de304e8fd04c35609fcb47decf3a365c19b1119dc0d1afb9f001c",
+      "symbols": [
+        {
+          "name": "EmulateArch",
+          "qualified_name": "EmulateArch",
+          "kind": "struct",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "pub struct EmulateArch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for EmulateArch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const PAGE_SHIFT: usize = X8664Arch::PAGE_SHIFT;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for EmulateArch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = X8664Arch::PAGE_ENTRY_SHIFT;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for EmulateArch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const PAGE_LEVELS: usize = X8664Arch::PAGE_LEVELS;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = X8664Arch::ENTRY_ADDRESS_SHIFT;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = X8664Arch::ENTRY_FLAG_DEFAULT_PAGE;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = X8664Arch::ENTRY_FLAG_DEFAULT_TABLE;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = X8664Arch::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const ENTRY_FLAG_READONLY: usize = X8664Arch::ENTRY_FLAG_READONLY;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = X8664Arch::ENTRY_FLAG_READWRITE;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 30,
+          "end_line": 30,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = X8664Arch::ENTRY_FLAG_PAGE_USER;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = X8664Arch::ENTRY_FLAG_NO_EXEC;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 32,
+          "end_line": 32,
+          "signature": "const ENTRY_FLAG_EXEC: usize = X8664Arch::ENTRY_FLAG_EXEC;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for EmulateArch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 34,
+          "end_line": 34,
+          "signature": "const PHYS_OFFSET: usize = X8664Arch::PHYS_OFFSET;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 36,
+          "end_line": 36,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = X8664Arch::ENTRY_FLAG_GLOBAL;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = X8664Arch::ENTRY_FLAG_NO_GLOBAL;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 39,
+          "end_line": 39,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = X8664Arch::ENTRY_ADDRESS_WIDTH;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 41,
+          "end_line": 41,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = X8664Arch::ENTRY_FLAG_WRITE_COMBINING;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for EmulateArch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 42,
+          "end_line": 42,
+          "signature": "const ENTRY_FLAG_HUGE: usize = X8664Arch::ENTRY_FLAG_HUGE;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for EmulateArch::init",
+          "kind": "method",
+          "start_line": 44,
+          "end_line": 79,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "read",
+          "qualified_name": "impl Arch for EmulateArch::read",
+          "kind": "method",
+          "start_line": 82,
+          "end_line": 89,
+          "signature": "unsafe fn read<T>(address: VirtualAddress) -> T {"
+        },
+        {
+          "name": "write",
+          "qualified_name": "impl Arch for EmulateArch::write",
+          "kind": "method",
+          "start_line": 92,
+          "end_line": 106,
+          "signature": "unsafe fn write<T>(address: VirtualAddress, value: T) {"
+        },
+        {
+          "name": "phys_to_virt",
+          "qualified_name": "impl Arch for EmulateArch::phys_to_virt",
+          "kind": "method",
+          "start_line": 109,
+          "end_line": 113,
+          "signature": "unsafe fn phys_to_virt(phys: PhysicalAddress) -> VirtualAddress {"
+        },
+        {
+          "name": "write_bytes",
+          "qualified_name": "impl Arch for EmulateArch::write_bytes",
+          "kind": "method",
+          "start_line": 116,
+          "end_line": 130,
+          "signature": "unsafe fn write_bytes(address: VirtualAddress, value: u8, count: usize) {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for EmulateArch::invalidate",
+          "kind": "method",
+          "start_line": 133,
+          "end_line": 140,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for EmulateArch::invalidate_all",
+          "kind": "method",
+          "start_line": 143,
+          "end_line": 145,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for EmulateArch::table",
+          "kind": "method",
+          "start_line": 148,
+          "end_line": 150,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for EmulateArch::set_table",
+          "kind": "method",
+          "start_line": 153,
+          "end_line": 155,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for EmulateArch::virt_is_valid",
+          "kind": "method",
+          "start_line": 156,
+          "end_line": 159,
+          "signature": "fn virt_is_valid(_address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "MEMORY_SIZE",
+          "qualified_name": "MEMORY_SIZE",
+          "kind": "constant",
+          "start_line": 162,
+          "end_line": 162,
+          "signature": "const MEMORY_SIZE: usize = 2 * 1024 * MEGABYTE;"
+        },
+        {
+          "name": "MEMORY_AREAS",
+          "qualified_name": "MEMORY_AREAS",
+          "kind": "static",
+          "start_line": 163,
+          "end_line": 175,
+          "signature": "static MEMORY_AREAS: [MemoryArea; 2] = ["
+        },
+        {
+          "name": "MACHINE",
+          "qualified_name": "MACHINE",
+          "kind": "static",
+          "start_line": 177,
+          "end_line": 177,
+          "signature": "static MACHINE: Mutex<Option<Machine<EmulateArch>>> = Mutex::new(None);"
+        },
+        {
+          "name": "MACHINE_BASE",
+          "qualified_name": "MACHINE_BASE",
+          "kind": "static",
+          "start_line": 178,
+          "end_line": 178,
+          "signature": "static MACHINE_BASE: AtomicUsize = AtomicUsize::new(0);"
+        },
+        {
+          "name": "Machine",
+          "qualified_name": "Machine",
+          "kind": "struct",
+          "start_line": 180,
+          "end_line": 185,
+          "signature": "struct Machine<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl Machine<A>::new",
+          "kind": "method",
+          "start_line": 188,
+          "end_line": 195,
+          "signature": "fn new(memory_size: usize) -> Self {"
+        },
+        {
+          "name": "read_phys",
+          "qualified_name": "impl Machine<A>::read_phys",
+          "kind": "method",
+          "start_line": 197,
+          "end_line": 208,
+          "signature": "fn read_phys<T>(&self, phys: PhysicalAddress) -> T {"
+        },
+        {
+          "name": "write_phys",
+          "qualified_name": "impl Machine<A>::write_phys",
+          "kind": "method",
+          "start_line": 210,
+          "end_line": 223,
+          "signature": "fn write_phys<T>(&mut self, phys: PhysicalAddress, value: T) {"
+        },
+        {
+          "name": "write_phys_bytes",
+          "qualified_name": "impl Machine<A>::write_phys_bytes",
+          "kind": "method",
+          "start_line": 225,
+          "end_line": 237,
+          "signature": "fn write_phys_bytes(&mut self, phys: PhysicalAddress, value: u8, count: usize) {"
+        },
+        {
+          "name": "translate",
+          "qualified_name": "impl Machine<A>::translate",
+          "kind": "method",
+          "start_line": 239,
+          "end_line": 245,
+          "signature": "fn translate(&self, virt: VirtualAddress) -> Option<(PhysicalAddress, PageFlags<A>)> {"
+        },
+        {
+          "name": "read",
+          "qualified_name": "impl Machine<A>::read",
+          "kind": "method",
+          "start_line": 247,
+          "end_line": 263,
+          "signature": "fn read<T>(&self, virt: VirtualAddress) -> T {"
+        },
+        {
+          "name": "write",
+          "qualified_name": "impl Machine<A>::write",
+          "kind": "method",
+          "start_line": 265,
+          "end_line": 285,
+          "signature": "fn write<T>(&mut self, virt: VirtualAddress, value: T) {"
+        },
+        {
+          "name": "write_bytes",
+          "qualified_name": "impl Machine<A>::write_bytes",
+          "kind": "method",
+          "start_line": 287,
+          "end_line": 313,
+          "signature": "fn write_bytes(&mut self, virt: VirtualAddress, value: u8, count: usize) {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Machine<A>::invalidate",
+          "kind": "method",
+          "start_line": 315,
+          "end_line": 320,
+          "signature": "fn invalidate(&mut self, address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Machine<A>::invalidate_all",
+          "kind": "method",
+          "start_line": 323,
+          "end_line": 406,
+          "signature": "fn invalidate_all(&mut self) {"
+        },
+        {
+          "name": "get_table",
+          "qualified_name": "impl Machine<A>::get_table",
+          "kind": "method",
+          "start_line": 408,
+          "end_line": 410,
+          "signature": "fn get_table(&self) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Machine<A>::set_table",
+          "kind": "method",
+          "start_line": 412,
+          "end_line": 415,
+          "signature": "fn set_table(&mut self, address: PhysicalAddress) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.014118123Z"
+    },
+    "src/allocator/mod.rs": {
+      "relative_path": "src/allocator/mod.rs",
+      "language": "rust",
+      "size_bytes": 36,
+      "line_count": 3,
+      "content_hash": "30a149e4353ae82f360e6ecba31da81973b51a6d1791f10ad88c1e747bff7c1e",
+      "symbols": [
+        {
+          "name": "frame",
+          "qualified_name": "frame",
+          "kind": "module",
+          "start_line": 3,
+          "end_line": 3,
+          "signature": "mod frame;"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.019855229Z"
+    },
+    "Cargo.toml": {
+      "relative_path": "Cargo.toml",
+      "language": "toml",
+      "size_bytes": 245,
+      "line_count": 11,
+      "content_hash": "f81fa10380240f8fa9a27e81c8f0ded489980203a0b69814c52a5bd775f05d39",
+      "symbols": [
+        {
+          "name": "package",
+          "qualified_name": "[package]",
+          "kind": "module",
+          "start_line": 1,
+          "end_line": 1,
+          "signature": "[package]"
+        },
+        {
+          "name": "features",
+          "qualified_name": "[features]",
+          "kind": "module",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "[features]"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.021778679Z"
+    },
+    "src/page/table.rs": {
+      "relative_path": "src/page/table.rs",
+      "language": "rust",
+      "size_bytes": 3577,
+      "line_count": 123,
+      "content_hash": "7e42eb8c7a87dd6abf9ab491d038ab4eb11a5790511b594d2b6299e6ab1469e2",
+      "symbols": [
+        {
+          "name": "PageTable",
+          "qualified_name": "PageTable",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 11,
+          "signature": "pub struct PageTable<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageTable<A>::new",
+          "kind": "method",
+          "start_line": 14,
+          "end_line": 21,
+          "signature": "pub unsafe fn new(base: VirtualAddress, phys: PhysicalAddress, level: usize) -> Self {"
+        },
+        {
+          "name": "top",
+          "qualified_name": "impl PageTable<A>::top",
+          "kind": "method",
+          "start_line": 23,
+          "end_line": 31,
+          "signature": "pub unsafe fn top(table_kind: TableKind) -> Self {"
+        },
+        {
+          "name": "base",
+          "qualified_name": "impl PageTable<A>::base",
+          "kind": "method",
+          "start_line": 33,
+          "end_line": 35,
+          "signature": "pub fn base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "phys",
+          "qualified_name": "impl PageTable<A>::phys",
+          "kind": "method",
+          "start_line": 37,
+          "end_line": 39,
+          "signature": "pub fn phys(&self) -> PhysicalAddress {"
+        },
+        {
+          "name": "level",
+          "qualified_name": "impl PageTable<A>::level",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 43,
+          "signature": "pub fn level(&self) -> usize {"
+        },
+        {
+          "name": "virt",
+          "qualified_name": "impl PageTable<A>::virt",
+          "kind": "method",
+          "start_line": 45,
+          "end_line": 58,
+          "signature": "pub unsafe fn virt(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "entry_base",
+          "qualified_name": "impl PageTable<A>::entry_base",
+          "kind": "method",
+          "start_line": 60,
+          "end_line": 67,
+          "signature": "pub fn entry_base(&self, i: usize) -> Option<VirtualAddress> {"
+        },
+        {
+          "name": "entry_virt",
+          "qualified_name": "impl PageTable<A>::entry_virt",
+          "kind": "method",
+          "start_line": 69,
+          "end_line": 77,
+          "signature": "pub unsafe fn entry_virt(&self, i: usize) -> Option<VirtualAddress> {"
+        },
+        {
+          "name": "entry",
+          "qualified_name": "impl PageTable<A>::entry",
+          "kind": "method",
+          "start_line": 79,
+          "end_line": 84,
+          "signature": "pub unsafe fn entry(&self, i: usize) -> Option<PageEntry<A>> {"
+        },
+        {
+          "name": "set_entry",
+          "qualified_name": "impl PageTable<A>::set_entry",
+          "kind": "method",
+          "start_line": 86,
+          "end_line": 92,
+          "signature": "pub unsafe fn set_entry(&mut self, i: usize, entry: PageEntry<A>) -> Option<()> {"
+        },
+        {
+          "name": "index_of",
+          "qualified_name": "impl PageTable<A>::index_of",
+          "kind": "method",
+          "start_line": 94,
+          "end_line": 108,
+          "signature": "pub unsafe fn index_of(&self, address: VirtualAddress) -> Option<usize> {"
+        },
+        {
+          "name": "next",
+          "qualified_name": "impl PageTable<A>::next",
+          "kind": "method",
+          "start_line": 110,
+          "end_line": 122,
+          "signature": "pub unsafe fn next(&self, i: usize) -> Option<Self> {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.008188671Z"
+    },
+    "src/page/entry.rs": {
+      "relative_path": "src/page/entry.rs",
+      "language": "rust",
+      "size_bytes": 1439,
+      "line_count": 59,
+      "content_hash": "d01889703b01ca9f18a7fae2f632340860e91f1e6c06d55f3c57423e429811f5",
+      "symbols": [
+        {
+          "name": "PageEntry",
+          "qualified_name": "PageEntry",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 9,
+          "signature": "pub struct PageEntry<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageEntry<A>::new",
+          "kind": "method",
+          "start_line": 13,
+          "end_line": 17,
+          "signature": "pub fn new(address: usize, flags: usize) -> Self {"
+        },
+        {
+          "name": "from_data",
+          "qualified_name": "impl PageEntry<A>::from_data",
+          "kind": "method",
+          "start_line": 20,
+          "end_line": 25,
+          "signature": "pub fn from_data(data: usize) -> Self {"
+        },
+        {
+          "name": "data",
+          "qualified_name": "impl PageEntry<A>::data",
+          "kind": "method",
+          "start_line": 28,
+          "end_line": 30,
+          "signature": "pub fn data(&self) -> usize {"
+        },
+        {
+          "name": "address",
+          "qualified_name": "impl PageEntry<A>::address",
+          "kind": "method",
+          "start_line": 33,
+          "end_line": 43,
+          "signature": "pub fn address(&self) -> Result<PhysicalAddress, PhysicalAddress> {"
+        },
+        {
+          "name": "flags",
+          "qualified_name": "impl PageEntry<A>::flags",
+          "kind": "method",
+          "start_line": 46,
+          "end_line": 48,
+          "signature": "pub fn flags(&self) -> PageFlags<A> {"
+        },
+        {
+          "name": "set_flags",
+          "qualified_name": "impl PageEntry<A>::set_flags",
+          "kind": "method",
+          "start_line": 50,
+          "end_line": 53,
+          "signature": "pub fn set_flags(&mut self, flags: PageFlags<A>) {"
+        },
+        {
+          "name": "present",
+          "qualified_name": "impl PageEntry<A>::present",
+          "kind": "method",
+          "start_line": 56,
+          "end_line": 58,
+          "signature": "pub fn present(&self) -> bool {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.005519587Z"
+    },
+    "src/arch/x86_64_pml5.rs": {
+      "relative_path": "src/arch/x86_64_pml5.rs",
+      "language": "rust",
+      "size_bytes": 5780,
+      "line_count": 157,
+      "content_hash": "895d779f59e6717bc4efd997c6f685c8b133bbddb57cd7d3e7c9c0a2945dca7a",
+      "symbols": [
+        {
+          "name": "X8664Pml5Arch",
+          "qualified_name": "X8664Pml5Arch",
+          "kind": "struct",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "pub struct X8664Pml5Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for X8664Pml5Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for X8664Pml5Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for X8664Pml5Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const PAGE_LEVELS: usize = 5;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 40;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READWRITE;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 30,
+          "end_line": 30,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 32,
+          "end_line": 32,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 33,
+          "end_line": 33,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 2;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 34,
+          "end_line": 34,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 8;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 35,
+          "end_line": 35,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 36,
+          "end_line": 36,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 1 << 63;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 38,
+          "end_line": 38,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 1 << 7;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for X8664Pml5Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 39,
+          "end_line": 39,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 7;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for X8664Pml5Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 43,
+          "end_line": 43,
+          "signature": "const PHYS_OFFSET: usize = Self::PAGE_NEGATIVE_MASK + (Self::PAGE_ADDRESS_SIZE >> 1) as usize;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for X8664Pml5Arch::init",
+          "kind": "method",
+          "start_line": 45,
+          "end_line": 49,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for X8664Pml5Arch::invalidate",
+          "kind": "method",
+          "start_line": 52,
+          "end_line": 56,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for X8664Pml5Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 59,
+          "end_line": 66,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for X8664Pml5Arch::table",
+          "kind": "method",
+          "start_line": 69,
+          "end_line": 76,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for X8664Pml5Arch::set_table",
+          "kind": "method",
+          "start_line": 79,
+          "end_line": 84,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for X8664Pml5Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 86,
+          "end_line": 94,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 98,
+          "end_line": 157,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 103,
+          "end_line": 119,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 122,
+          "end_line": 156,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 124,
+          "end_line": 130,
+          "signature": "fn yes(addr: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 133,
+          "end_line": 139,
+          "signature": "fn no(addr: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.008819136Z"
+    },
+    "src/arch/riscv64/sv39.rs": {
+      "relative_path": "src/arch/riscv64/sv39.rs",
+      "language": "rust",
+      "size_bytes": 4313,
+      "line_count": 129,
+      "content_hash": "6056a3551c7108f41800ba4272ea53963ea5fbfc7110e0b847c7ac4c8b5bdfa4",
+      "symbols": [
+        {
+          "name": "RiscV64Sv39Arch",
+          "qualified_name": "RiscV64Sv39Arch",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "pub struct RiscV64Sv39Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "const PAGE_LEVELS: usize = 3;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 13,
+          "end_line": 13,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 44;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 14,
+          "end_line": 14,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = 10;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 16,
+          "end_line": 16,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READONLY;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 18,
+          "end_line": 18,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 19,
+          "end_line": 19,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 3 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 4;"
+        },
+        {
+          "name": "ENTRY_FLAG_TABLE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_TABLE_USER",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const ENTRY_FLAG_TABLE_USER: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 1 << 3;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 5;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 8;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const PHYS_OFFSET: usize = 0xFFFF_FFC0_0000_0000;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::init",
+          "kind": "method",
+          "start_line": 33,
+          "end_line": 36,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::invalidate",
+          "kind": "method",
+          "start_line": 39,
+          "end_line": 43,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 46,
+          "end_line": 50,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::table",
+          "kind": "method",
+          "start_line": 53,
+          "end_line": 61,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::set_table",
+          "kind": "method",
+          "start_line": 64,
+          "end_line": 71,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for RiscV64Sv39Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 73,
+          "end_line": 78,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 82,
+          "end_line": 129,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 87,
+          "end_line": 103,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 105,
+          "end_line": 128,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 109,
+          "end_line": 111,
+          "signature": "fn yes(addr: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 113,
+          "end_line": 115,
+          "signature": "fn no(addr: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.010829260Z"
+    },
+    "src/arch/riscv64/mod.rs": {
+      "relative_path": "src/arch/riscv64/mod.rs",
+      "language": "rust",
+      "size_bytes": 124,
+      "line_count": 7,
+      "content_hash": "9fd8d1187c16c88af6c8bbc8552c4b48049b915306c8f6440764e5df181cb181",
+      "symbols": [
+        {
+          "name": "sv39",
+          "qualified_name": "sv39",
+          "kind": "module",
+          "start_line": 5,
+          "end_line": 5,
+          "signature": "mod sv39;"
+        },
+        {
+          "name": "sv48",
+          "qualified_name": "sv48",
+          "kind": "module",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "mod sv48;"
+        },
+        {
+          "name": "sv57",
+          "qualified_name": "sv57",
+          "kind": "module",
+          "start_line": 7,
+          "end_line": 7,
+          "signature": "mod sv57;"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.011990454Z"
+    },
+    "src/page/mapper.rs": {
+      "relative_path": "src/page/mapper.rs",
+      "language": "rust",
+      "size_bytes": 14635,
+      "line_count": 422,
+      "content_hash": "820647e5c70dad5e8e764023256c4b134d8bf96673cabdc22a670f56d513db2d",
+      "symbols": [
+        {
+          "name": "PageMapper",
+          "qualified_name": "PageMapper",
+          "kind": "struct",
+          "start_line": 8,
+          "end_line": 13,
+          "signature": "pub struct PageMapper<A, F> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PageMapper<A, F>::new",
+          "kind": "method",
+          "start_line": 16,
+          "end_line": 23,
+          "signature": "pub unsafe fn new(table_kind: TableKind, table_addr: PhysicalAddress, allocator: F) -> Self {"
+        },
+        {
+          "name": "create",
+          "qualified_name": "impl PageMapper<A, F>::create",
+          "kind": "method",
+          "start_line": 25,
+          "end_line": 30,
+          "signature": "pub unsafe fn create(table_kind: TableKind, mut allocator: F) -> Option<Self> {"
+        },
+        {
+          "name": "current",
+          "qualified_name": "impl PageMapper<A, F>::current",
+          "kind": "method",
+          "start_line": 32,
+          "end_line": 37,
+          "signature": "pub unsafe fn current(table_kind: TableKind, allocator: F) -> Self {"
+        },
+        {
+          "name": "is_current",
+          "qualified_name": "impl PageMapper<A, F>::is_current",
+          "kind": "method",
+          "start_line": 39,
+          "end_line": 41,
+          "signature": "pub fn is_current(&self) -> bool {"
+        },
+        {
+          "name": "make_current",
+          "qualified_name": "impl PageMapper<A, F>::make_current",
+          "kind": "method",
+          "start_line": 43,
+          "end_line": 47,
+          "signature": "pub unsafe fn make_current(&self) {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl PageMapper<A, F>::table",
+          "kind": "method",
+          "start_line": 49,
+          "end_line": 53,
+          "signature": "pub fn table(&self) -> PageTable<A> {"
+        },
+        {
+          "name": "allocator",
+          "qualified_name": "impl PageMapper<A, F>::allocator",
+          "kind": "method",
+          "start_line": 55,
+          "end_line": 57,
+          "signature": "pub fn allocator(&self) -> &F {"
+        },
+        {
+          "name": "allocator_mut",
+          "qualified_name": "impl PageMapper<A, F>::allocator_mut",
+          "kind": "method",
+          "start_line": 59,
+          "end_line": 61,
+          "signature": "pub fn allocator_mut(&mut self) -> &mut F {"
+        },
+        {
+          "name": "remap_with_full",
+          "qualified_name": "impl PageMapper<A, F>::remap_with_full",
+          "kind": "method",
+          "start_line": 63,
+          "end_line": 81,
+          "signature": "pub unsafe fn remap_with_full("
+        },
+        {
+          "name": "remap_with",
+          "qualified_name": "impl PageMapper<A, F>::remap_with",
+          "kind": "method",
+          "start_line": 82,
+          "end_line": 92,
+          "signature": "pub unsafe fn remap_with("
+        },
+        {
+          "name": "remap",
+          "qualified_name": "impl PageMapper<A, F>::remap",
+          "kind": "method",
+          "start_line": 93,
+          "end_line": 99,
+          "signature": "pub unsafe fn remap("
+        },
+        {
+          "name": "map",
+          "qualified_name": "impl PageMapper<A, F>::map",
+          "kind": "method",
+          "start_line": 101,
+          "end_line": 110,
+          "signature": "pub unsafe fn map("
+        },
+        {
+          "name": "map_phys",
+          "qualified_name": "impl PageMapper<A, F>::map_phys",
+          "kind": "method",
+          "start_line": 112,
+          "end_line": 175,
+          "signature": "pub unsafe fn map_phys("
+        },
+        {
+          "name": "map_linearly",
+          "qualified_name": "impl PageMapper<A, F>::map_linearly",
+          "kind": "method",
+          "start_line": 176,
+          "end_line": 185,
+          "signature": "pub unsafe fn map_linearly("
+        },
+        {
+          "name": "visit",
+          "qualified_name": "impl PageMapper<A, F>::visit",
+          "kind": "method",
+          "start_line": 186,
+          "end_line": 202,
+          "signature": "fn visit<T>("
+        },
+        {
+          "name": "translate",
+          "qualified_name": "impl PageMapper<A, F>::translate",
+          "kind": "method",
+          "start_line": 203,
+          "end_line": 229,
+          "signature": "pub fn translate(&self, virt: VirtualAddress) -> Option<(PhysicalAddress, PageFlags<A>)> {"
+        },
+        {
+          "name": "unmap",
+          "qualified_name": "impl PageMapper<A, F>::unmap",
+          "kind": "method",
+          "start_line": 231,
+          "end_line": 241,
+          "signature": "pub unsafe fn unmap("
+        },
+        {
+          "name": "unmap_phys",
+          "qualified_name": "impl PageMapper<A, F>::unmap_phys",
+          "kind": "method",
+          "start_line": 243,
+          "end_line": 255,
+          "signature": "pub unsafe fn unmap_phys("
+        },
+        {
+          "name": "unmap_phys_inner",
+          "qualified_name": "unmap_phys_inner",
+          "kind": "function",
+          "start_line": 257,
+          "end_line": 305,
+          "signature": "unsafe fn unmap_phys_inner<A: Arch>("
+        },
+        {
+          "name": "fmt",
+          "qualified_name": "impl core::fmt::Debug for PageMapper<A, F>::fmt",
+          "kind": "method",
+          "start_line": 307,
+          "end_line": 312,
+          "signature": "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 316,
+          "end_line": 422,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "test_huge_page_mapping",
+          "qualified_name": "test_huge_page_mapping",
+          "kind": "function",
+          "start_line": 323,
+          "end_line": 366,
+          "signature": "fn test_huge_page_mapping() {"
+        },
+        {
+          "name": "test_huge_page_mapping_1gb",
+          "qualified_name": "test_huge_page_mapping_1gb",
+          "kind": "function",
+          "start_line": 370,
+          "end_line": 421,
+          "signature": "fn test_huge_page_mapping_1gb() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.007010855Z"
+    },
+    "src/page/mod.rs": {
+      "relative_path": "src/page/mod.rs",
+      "language": "rust",
+      "size_bytes": 124,
+      "line_count": 7,
+      "content_hash": "6da7bc37a167cf3241b3d25b6e4aaf5be8172aa475c51a899e85ccb655d43090",
+      "symbols": [
+        {
+          "name": "entry",
+          "qualified_name": "entry",
+          "kind": "module",
+          "start_line": 3,
+          "end_line": 3,
+          "signature": "mod entry;"
+        },
+        {
+          "name": "flags",
+          "qualified_name": "flags",
+          "kind": "module",
+          "start_line": 4,
+          "end_line": 4,
+          "signature": "mod flags;"
+        },
+        {
+          "name": "flush",
+          "qualified_name": "flush",
+          "kind": "module",
+          "start_line": 5,
+          "end_line": 5,
+          "signature": "mod flush;"
+        },
+        {
+          "name": "mapper",
+          "qualified_name": "mapper",
+          "kind": "module",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "mod mapper;"
+        },
+        {
+          "name": "table",
+          "qualified_name": "table",
+          "kind": "module",
+          "start_line": 7,
+          "end_line": 7,
+          "signature": "mod table;"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.008239726Z"
+    },
+    "doc/DESIGN.md": {
+      "relative_path": "doc/DESIGN.md",
+      "language": "markdown",
+      "size_bytes": 1063,
+      "line_count": 25,
+      "content_hash": "8ec5c6de259e2d3e4fdbfd15ae4128d85125b17b4aab6f4645fc927ea471dcee",
+      "symbols": [
+        {
+          "name": "RMM: Redox Memory Manager",
+          "qualified_name": "RMM: Redox Memory Manager",
+          "kind": "module",
+          "start_line": 1,
+          "end_line": 2,
+          "signature": "# RMM: Redox Memory Manager"
+        },
+        {
+          "name": "Core Responsibilities",
+          "qualified_name": "Core Responsibilities",
+          "kind": "module",
+          "start_line": 5,
+          "end_line": 6,
+          "signature": "## Core Responsibilities"
+        },
+        {
+          "name": "Design",
+          "qualified_name": "Design",
+          "kind": "module",
+          "start_line": 11,
+          "end_line": 12,
+          "signature": "## Design"
+        },
+        {
+          "name": "Platform Support",
+          "qualified_name": "Platform Support",
+          "kind": "module",
+          "start_line": 19,
+          "end_line": 20,
+          "signature": "## Platform Support"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.021984085Z"
+    },
+    ".idea/workspace.xml": {
+      "relative_path": ".idea/workspace.xml",
+      "language": "xml",
+      "size_bytes": 6648,
+      "line_count": 151,
+      "content_hash": "e929dac8007179fc6c6100aefaebca7b331a8eb45deffcc6e087a1431c48e1a6",
+      "symbols": [],
+      "last_scanned_at": "2026-12-03T08:18:20.002861189Z"
+    },
+    "src/arch/riscv64/sv48.rs": {
+      "relative_path": "src/arch/riscv64/sv48.rs",
+      "language": "rust",
+      "size_bytes": 4350,
+      "line_count": 127,
+      "content_hash": "c6d5c1443104495738eb479f170daca9e659fa5fdf687f06fd32e7fa8731494e",
+      "symbols": [
+        {
+          "name": "RiscV64Sv48Arch",
+          "qualified_name": "RiscV64Sv48Arch",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "pub struct RiscV64Sv48Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "const PAGE_LEVELS: usize = 4;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 13,
+          "end_line": 13,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 44;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 14,
+          "end_line": 14,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = 10;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 16,
+          "end_line": 16,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READONLY;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 18,
+          "end_line": 18,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 19,
+          "end_line": 19,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 3 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 4;"
+        },
+        {
+          "name": "ENTRY_FLAG_TABLE_USER",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_TABLE_USER",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const ENTRY_FLAG_TABLE_USER: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 1 << 3;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 5;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 27,
+          "end_line": 27,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 29,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 8;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 31,
+          "end_line": 31,
+          "signature": "const PHYS_OFFSET: usize = 0xFFFF_8000_0000_0000;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::init",
+          "kind": "method",
+          "start_line": 33,
+          "end_line": 36,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::invalidate",
+          "kind": "method",
+          "start_line": 39,
+          "end_line": 43,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 46,
+          "end_line": 50,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::table",
+          "kind": "method",
+          "start_line": 53,
+          "end_line": 61,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::set_table",
+          "kind": "method",
+          "start_line": 64,
+          "end_line": 71,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for RiscV64Sv48Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 73,
+          "end_line": 79,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 83,
+          "end_line": 127,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 88,
+          "end_line": 104,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 106,
+          "end_line": 126,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 110,
+          "end_line": 112,
+          "signature": "fn yes(address: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 113,
+          "end_line": 117,
+          "signature": "fn no(address: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.011942962Z"
+    },
+    "src/allocator/frame/bump.rs": {
+      "relative_path": "src/allocator/frame/bump.rs",
+      "language": "rust",
+      "size_bytes": 3334,
+      "line_count": 93,
+      "content_hash": "541b44e6611f3b189a3f041886b4a39fa0a7b3838ceb2aae5aafc8347d2e3390",
+      "symbols": [
+        {
+          "name": "BumpAllocator",
+          "qualified_name": "BumpAllocator",
+          "kind": "struct",
+          "start_line": 6,
+          "end_line": 10,
+          "signature": "pub struct BumpAllocator<A> {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl BumpAllocator<A>::new",
+          "kind": "method",
+          "start_line": 13,
+          "end_line": 26,
+          "signature": "pub fn new(mut areas: &'static [MemoryArea], mut offset: usize) -> Self {"
+        },
+        {
+          "name": "areas",
+          "qualified_name": "impl BumpAllocator<A>::areas",
+          "kind": "method",
+          "start_line": 27,
+          "end_line": 29,
+          "signature": "pub fn areas(&self) -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "free_areas",
+          "qualified_name": "impl BumpAllocator<A>::free_areas",
+          "kind": "method",
+          "start_line": 32,
+          "end_line": 34,
+          "signature": "pub fn free_areas(&self) -> (&'static [MemoryArea], usize) {"
+        },
+        {
+          "name": "abs_offset",
+          "qualified_name": "impl BumpAllocator<A>::abs_offset",
+          "kind": "method",
+          "start_line": 35,
+          "end_line": 40,
+          "signature": "pub fn abs_offset(&self) -> PhysicalAddress {"
+        },
+        {
+          "name": "offset",
+          "qualified_name": "impl BumpAllocator<A>::offset",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 43,
+          "signature": "pub fn offset(&self) -> usize {"
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl FrameAllocator for BumpAllocator<A>::allocate",
+          "kind": "method",
+          "start_line": 47,
+          "end_line": 65,
+          "signature": "unsafe fn allocate(&mut self, count: FrameCount) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl FrameAllocator for BumpAllocator<A>::free",
+          "kind": "method",
+          "start_line": 67,
+          "end_line": 83,
+          "signature": "unsafe fn free(&mut self, address: PhysicalAddress, count: FrameCount) {"
+        },
+        {
+          "name": "usage",
+          "qualified_name": "impl FrameAllocator for BumpAllocator<A>::usage",
+          "kind": "method",
+          "start_line": 85,
+          "end_line": 92,
+          "signature": "unsafe fn usage(&self) -> FrameUsage {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.016417952Z"
+    },
+    "src/personality.rs": {
+      "relative_path": "src/personality.rs",
+      "language": "rust",
+      "size_bytes": 12304,
+      "line_count": 449,
+      "content_hash": "02fadae2127c3cbc5ec5ae145f2cfce7fd465ab164ccc896418e0b828ef843ca",
+      "symbols": [
+        {
+          "name": "MemoryZone",
+          "qualified_name": "MemoryZone",
+          "kind": "enum",
+          "start_line": 17,
+          "end_line": 28,
+          "signature": "pub enum MemoryZone {"
+        },
+        {
+          "name": "from_address_x86_64",
+          "qualified_name": "impl MemoryZone::from_address_x86_64",
+          "kind": "method",
+          "start_line": 32,
+          "end_line": 41,
+          "signature": "pub fn from_address_x86_64(addr: PhysicalAddress) -> Self {"
+        },
+        {
+          "name": "from_address_aarch64",
+          "qualified_name": "impl MemoryZone::from_address_aarch64",
+          "kind": "method",
+          "start_line": 44,
+          "end_line": 52,
+          "signature": "pub fn from_address_aarch64(addr: PhysicalAddress) -> Self {"
+        },
+        {
+          "name": "MemoryRegion",
+          "qualified_name": "MemoryRegion",
+          "kind": "struct",
+          "start_line": 57,
+          "end_line": 66,
+          "signature": "pub struct MemoryRegion {"
+        },
+        {
+          "name": "RegionKind",
+          "qualified_name": "RegionKind",
+          "kind": "enum",
+          "start_line": 70,
+          "end_line": 91,
+          "signature": "pub enum RegionKind {"
+        },
+        {
+          "name": "Permissions",
+          "qualified_name": "Permissions",
+          "kind": "struct",
+          "start_line": 95,
+          "end_line": 100,
+          "signature": "pub struct Permissions {"
+        },
+        {
+          "name": "RO",
+          "qualified_name": "impl Permissions::RO",
+          "kind": "constant",
+          "start_line": 103,
+          "end_line": 108,
+          "signature": "pub const RO: Self = Self {"
+        },
+        {
+          "name": "RW",
+          "qualified_name": "impl Permissions::RW",
+          "kind": "constant",
+          "start_line": 109,
+          "end_line": 114,
+          "signature": "pub const RW: Self = Self {"
+        },
+        {
+          "name": "RX",
+          "qualified_name": "impl Permissions::RX",
+          "kind": "constant",
+          "start_line": 115,
+          "end_line": 120,
+          "signature": "pub const RX: Self = Self {"
+        },
+        {
+          "name": "RWX",
+          "qualified_name": "impl Permissions::RWX",
+          "kind": "constant",
+          "start_line": 121,
+          "end_line": 126,
+          "signature": "pub const RWX: Self = Self {"
+        },
+        {
+          "name": "KERNEL",
+          "qualified_name": "impl Permissions::KERNEL",
+          "kind": "constant",
+          "start_line": 127,
+          "end_line": 132,
+          "signature": "pub const KERNEL: Self = Self {"
+        },
+        {
+          "name": "MemoryPersonality",
+          "qualified_name": "MemoryPersonality",
+          "kind": "trait",
+          "start_line": 136,
+          "end_line": 163,
+          "signature": "pub trait MemoryPersonality: Sync + Send {"
+        },
+        {
+          "name": "TlsVariant",
+          "qualified_name": "TlsVariant",
+          "kind": "enum",
+          "start_line": 167,
+          "end_line": 172,
+          "signature": "pub enum TlsVariant {"
+        },
+        {
+          "name": "WindowsPersonality",
+          "qualified_name": "WindowsPersonality",
+          "kind": "struct",
+          "start_line": 176,
+          "end_line": 176,
+          "signature": "pub struct WindowsPersonality;"
+        },
+        {
+          "name": "name",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::name",
+          "kind": "method",
+          "start_line": 179,
+          "end_line": 181,
+          "signature": "fn name(&self) -> &'static str {"
+        },
+        {
+          "name": "default_load_base",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::default_load_base",
+          "kind": "method",
+          "start_line": 183,
+          "end_line": 186,
+          "signature": "fn default_load_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "heap_start",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::heap_start",
+          "kind": "method",
+          "start_line": 188,
+          "end_line": 190,
+          "signature": "fn heap_start(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "stack_top",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::stack_top",
+          "kind": "method",
+          "start_line": 192,
+          "end_line": 195,
+          "signature": "fn stack_top(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_stack_size",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::default_stack_size",
+          "kind": "method",
+          "start_line": 197,
+          "end_line": 199,
+          "signature": "fn default_stack_size(&self) -> usize {"
+        },
+        {
+          "name": "kernel_base",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::kernel_base",
+          "kind": "method",
+          "start_line": 201,
+          "end_line": 204,
+          "signature": "fn kernel_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_aslr",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::default_aslr",
+          "kind": "method",
+          "start_line": 206,
+          "end_line": 208,
+          "signature": "fn default_aslr(&self) -> bool {"
+        },
+        {
+          "name": "mmap_alignment",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::mmap_alignment",
+          "kind": "method",
+          "start_line": 210,
+          "end_line": 212,
+          "signature": "fn mmap_alignment(&self) -> usize {"
+        },
+        {
+          "name": "tls_variant",
+          "qualified_name": "impl MemoryPersonality for WindowsPersonality::tls_variant",
+          "kind": "method",
+          "start_line": 214,
+          "end_line": 216,
+          "signature": "fn tls_variant(&self) -> TlsVariant {"
+        },
+        {
+          "name": "LinuxPersonality",
+          "qualified_name": "LinuxPersonality",
+          "kind": "struct",
+          "start_line": 221,
+          "end_line": 221,
+          "signature": "pub struct LinuxPersonality;"
+        },
+        {
+          "name": "name",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::name",
+          "kind": "method",
+          "start_line": 224,
+          "end_line": 226,
+          "signature": "fn name(&self) -> &'static str {"
+        },
+        {
+          "name": "default_load_base",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::default_load_base",
+          "kind": "method",
+          "start_line": 228,
+          "end_line": 231,
+          "signature": "fn default_load_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "heap_start",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::heap_start",
+          "kind": "method",
+          "start_line": 233,
+          "end_line": 236,
+          "signature": "fn heap_start(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "stack_top",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::stack_top",
+          "kind": "method",
+          "start_line": 238,
+          "end_line": 241,
+          "signature": "fn stack_top(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_stack_size",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::default_stack_size",
+          "kind": "method",
+          "start_line": 243,
+          "end_line": 245,
+          "signature": "fn default_stack_size(&self) -> usize {"
+        },
+        {
+          "name": "kernel_base",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::kernel_base",
+          "kind": "method",
+          "start_line": 247,
+          "end_line": 249,
+          "signature": "fn kernel_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_aslr",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::default_aslr",
+          "kind": "method",
+          "start_line": 251,
+          "end_line": 253,
+          "signature": "fn default_aslr(&self) -> bool {"
+        },
+        {
+          "name": "mmap_alignment",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::mmap_alignment",
+          "kind": "method",
+          "start_line": 255,
+          "end_line": 257,
+          "signature": "fn mmap_alignment(&self) -> usize {"
+        },
+        {
+          "name": "tls_variant",
+          "qualified_name": "impl MemoryPersonality for LinuxPersonality::tls_variant",
+          "kind": "method",
+          "start_line": 259,
+          "end_line": 261,
+          "signature": "fn tls_variant(&self) -> TlsVariant {"
+        },
+        {
+          "name": "AndroidPersonality",
+          "qualified_name": "AndroidPersonality",
+          "kind": "struct",
+          "start_line": 266,
+          "end_line": 266,
+          "signature": "pub struct AndroidPersonality;"
+        },
+        {
+          "name": "name",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::name",
+          "kind": "method",
+          "start_line": 269,
+          "end_line": 271,
+          "signature": "fn name(&self) -> &'static str {"
+        },
+        {
+          "name": "default_load_base",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::default_load_base",
+          "kind": "method",
+          "start_line": 273,
+          "end_line": 276,
+          "signature": "fn default_load_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "heap_start",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::heap_start",
+          "kind": "method",
+          "start_line": 278,
+          "end_line": 280,
+          "signature": "fn heap_start(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "stack_top",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::stack_top",
+          "kind": "method",
+          "start_line": 282,
+          "end_line": 284,
+          "signature": "fn stack_top(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_stack_size",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::default_stack_size",
+          "kind": "method",
+          "start_line": 286,
+          "end_line": 288,
+          "signature": "fn default_stack_size(&self) -> usize {"
+        },
+        {
+          "name": "kernel_base",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::kernel_base",
+          "kind": "method",
+          "start_line": 290,
+          "end_line": 292,
+          "signature": "fn kernel_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_aslr",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::default_aslr",
+          "kind": "method",
+          "start_line": 294,
+          "end_line": 296,
+          "signature": "fn default_aslr(&self) -> bool {"
+        },
+        {
+          "name": "mmap_alignment",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::mmap_alignment",
+          "kind": "method",
+          "start_line": 298,
+          "end_line": 300,
+          "signature": "fn mmap_alignment(&self) -> usize {"
+        },
+        {
+          "name": "tls_variant",
+          "qualified_name": "impl MemoryPersonality for AndroidPersonality::tls_variant",
+          "kind": "method",
+          "start_line": 302,
+          "end_line": 304,
+          "signature": "fn tls_variant(&self) -> TlsVariant {"
+        },
+        {
+          "name": "RedoxPersonality",
+          "qualified_name": "RedoxPersonality",
+          "kind": "struct",
+          "start_line": 309,
+          "end_line": 309,
+          "signature": "pub struct RedoxPersonality;"
+        },
+        {
+          "name": "name",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::name",
+          "kind": "method",
+          "start_line": 312,
+          "end_line": 314,
+          "signature": "fn name(&self) -> &'static str {"
+        },
+        {
+          "name": "default_load_base",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::default_load_base",
+          "kind": "method",
+          "start_line": 316,
+          "end_line": 318,
+          "signature": "fn default_load_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "heap_start",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::heap_start",
+          "kind": "method",
+          "start_line": 320,
+          "end_line": 322,
+          "signature": "fn heap_start(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "stack_top",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::stack_top",
+          "kind": "method",
+          "start_line": 324,
+          "end_line": 326,
+          "signature": "fn stack_top(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_stack_size",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::default_stack_size",
+          "kind": "method",
+          "start_line": 328,
+          "end_line": 330,
+          "signature": "fn default_stack_size(&self) -> usize {"
+        },
+        {
+          "name": "kernel_base",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::kernel_base",
+          "kind": "method",
+          "start_line": 332,
+          "end_line": 334,
+          "signature": "fn kernel_base(&self) -> VirtualAddress {"
+        },
+        {
+          "name": "default_aslr",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::default_aslr",
+          "kind": "method",
+          "start_line": 336,
+          "end_line": 338,
+          "signature": "fn default_aslr(&self) -> bool {"
+        },
+        {
+          "name": "mmap_alignment",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::mmap_alignment",
+          "kind": "method",
+          "start_line": 340,
+          "end_line": 342,
+          "signature": "fn mmap_alignment(&self) -> usize {"
+        },
+        {
+          "name": "tls_variant",
+          "qualified_name": "impl MemoryPersonality for RedoxPersonality::tls_variant",
+          "kind": "method",
+          "start_line": 344,
+          "end_line": 346,
+          "signature": "fn tls_variant(&self) -> TlsVariant {"
+        },
+        {
+          "name": "ZoneAllocator",
+          "qualified_name": "ZoneAllocator",
+          "kind": "struct",
+          "start_line": 350,
+          "end_line": 357,
+          "signature": "pub struct ZoneAllocator {"
+        },
+        {
+          "name": "default",
+          "qualified_name": "impl Default for ZoneAllocator::default",
+          "kind": "method",
+          "start_line": 360,
+          "end_line": 366,
+          "signature": "fn default() -> Self {"
+        },
+        {
+          "name": "is_in_zone",
+          "qualified_name": "impl ZoneAllocator::is_in_zone",
+          "kind": "method",
+          "start_line": 371,
+          "end_line": 380,
+          "signature": "pub fn is_in_zone(&self, addr: PhysicalAddress, zone: MemoryZone) -> bool {"
+        },
+        {
+          "name": "zone_for",
+          "qualified_name": "impl ZoneAllocator::zone_for",
+          "kind": "method",
+          "start_line": 383,
+          "end_line": 392,
+          "signature": "pub fn zone_for(&self, addr: PhysicalAddress) -> MemoryZone {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 396,
+          "end_line": 449,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "test_memory_zones",
+          "qualified_name": "test_memory_zones",
+          "kind": "function",
+          "start_line": 400,
+          "end_line": 413,
+          "signature": "fn test_memory_zones() {"
+        },
+        {
+          "name": "test_personalities",
+          "qualified_name": "test_personalities",
+          "kind": "function",
+          "start_line": 416,
+          "end_line": 429,
+          "signature": "fn test_personalities() {"
+        },
+        {
+          "name": "test_zone_allocator",
+          "qualified_name": "test_zone_allocator",
+          "kind": "function",
+          "start_line": 432,
+          "end_line": 448,
+          "signature": "fn test_zone_allocator() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.015963210Z"
+    },
+    "src/arch/mod.rs": {
+      "relative_path": "src/arch/mod.rs",
+      "language": "rust",
+      "size_bytes": 4261,
+      "line_count": 115,
+      "content_hash": "0a59360a43a85b90b6c6ecd26f6456bb80df51d8c3a8f4528b6e0703978bec19",
+      "symbols": [
+        {
+          "name": "aarch64",
+          "qualified_name": "aarch64",
+          "kind": "module",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "mod aarch64;"
+        },
+        {
+          "name": "aarch64_lpa2",
+          "qualified_name": "aarch64_lpa2",
+          "kind": "module",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "mod aarch64_lpa2;"
+        },
+        {
+          "name": "emulate",
+          "qualified_name": "emulate",
+          "kind": "module",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "mod emulate;"
+        },
+        {
+          "name": "riscv64",
+          "qualified_name": "riscv64",
+          "kind": "module",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "mod riscv64;"
+        },
+        {
+          "name": "x86",
+          "qualified_name": "x86",
+          "kind": "module",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "mod x86;"
+        },
+        {
+          "name": "x86_64",
+          "qualified_name": "x86_64",
+          "kind": "module",
+          "start_line": 30,
+          "end_line": 30,
+          "signature": "mod x86_64;"
+        },
+        {
+          "name": "x86_64_pml5",
+          "qualified_name": "x86_64_pml5",
+          "kind": "module",
+          "start_line": 32,
+          "end_line": 32,
+          "signature": "mod x86_64_pml5;"
+        },
+        {
+          "name": "Arch",
+          "qualified_name": "Arch",
+          "kind": "trait",
+          "start_line": 34,
+          "end_line": 115,
+          "signature": "pub trait Arch: Clone + Copy {"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 35,
+          "end_line": 35,
+          "signature": "const PAGE_SHIFT: usize;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 36,
+          "end_line": 36,
+          "signature": "const PAGE_ENTRY_SHIFT: usize;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const PAGE_LEVELS: usize;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 39,
+          "end_line": 39,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 40,
+          "end_line": 40,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = Self::PAGE_SHIFT;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 41,
+          "end_line": 41,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 42,
+          "end_line": 42,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 43,
+          "end_line": 43,
+          "signature": "const ENTRY_FLAG_PRESENT: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 44,
+          "end_line": 44,
+          "signature": "const ENTRY_FLAG_READONLY: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 45,
+          "end_line": 45,
+          "signature": "const ENTRY_FLAG_READWRITE: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 46,
+          "end_line": 46,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_TABLE_USER",
+          "qualified_name": "ENTRY_FLAG_TABLE_USER",
+          "kind": "constant",
+          "start_line": 47,
+          "end_line": 47,
+          "signature": "const ENTRY_FLAG_TABLE_USER: usize = Self::ENTRY_FLAG_PAGE_USER;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 48,
+          "end_line": 48,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 49,
+          "end_line": 49,
+          "signature": "const ENTRY_FLAG_EXEC: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 50,
+          "end_line": 50,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 51,
+          "end_line": 51,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 52,
+          "end_line": 52,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 53,
+          "end_line": 53,
+          "signature": "const ENTRY_FLAG_HUGE: usize;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 55,
+          "end_line": 55,
+          "signature": "const PHYS_OFFSET: usize;"
+        },
+        {
+          "name": "flags_to_huge",
+          "qualified_name": "flags_to_huge",
+          "kind": "function",
+          "start_line": 57,
+          "end_line": 59,
+          "signature": "fn flags_to_huge(flags: usize) -> usize {"
+        },
+        {
+          "name": "PAGE_SIZE",
+          "qualified_name": "PAGE_SIZE",
+          "kind": "constant",
+          "start_line": 61,
+          "end_line": 61,
+          "signature": "const PAGE_SIZE: usize = 1 << Self::PAGE_SHIFT;"
+        },
+        {
+          "name": "PAGE_OFFSET_MASK",
+          "qualified_name": "PAGE_OFFSET_MASK",
+          "kind": "constant",
+          "start_line": 62,
+          "end_line": 62,
+          "signature": "const PAGE_OFFSET_MASK: usize = Self::PAGE_SIZE - 1;"
+        },
+        {
+          "name": "PAGE_ADDRESS_SHIFT",
+          "qualified_name": "PAGE_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 63,
+          "end_line": 63,
+          "signature": "const PAGE_ADDRESS_SHIFT: usize = Self::PAGE_LEVELS * Self::PAGE_ENTRY_SHIFT + Self::PAGE_SHIFT;"
+        },
+        {
+          "name": "PAGE_ADDRESS_SIZE",
+          "qualified_name": "PAGE_ADDRESS_SIZE",
+          "kind": "constant",
+          "start_line": 64,
+          "end_line": 64,
+          "signature": "const PAGE_ADDRESS_SIZE: u64 = 1 << (Self::PAGE_ADDRESS_SHIFT as u64);"
+        },
+        {
+          "name": "PAGE_ADDRESS_MASK",
+          "qualified_name": "PAGE_ADDRESS_MASK",
+          "kind": "constant",
+          "start_line": 65,
+          "end_line": 65,
+          "signature": "const PAGE_ADDRESS_MASK: usize = (Self::PAGE_ADDRESS_SIZE - (Self::PAGE_SIZE as u64)) as usize;"
+        },
+        {
+          "name": "PAGE_ENTRY_SIZE",
+          "qualified_name": "PAGE_ENTRY_SIZE",
+          "kind": "constant",
+          "start_line": 66,
+          "end_line": 66,
+          "signature": "const PAGE_ENTRY_SIZE: usize = 1 << (Self::PAGE_SHIFT - Self::PAGE_ENTRY_SHIFT);"
+        },
+        {
+          "name": "PAGE_ENTRIES",
+          "qualified_name": "PAGE_ENTRIES",
+          "kind": "constant",
+          "start_line": 67,
+          "end_line": 67,
+          "signature": "const PAGE_ENTRIES: usize = 1 << Self::PAGE_ENTRY_SHIFT;"
+        },
+        {
+          "name": "PAGE_ENTRY_MASK",
+          "qualified_name": "PAGE_ENTRY_MASK",
+          "kind": "constant",
+          "start_line": 68,
+          "end_line": 68,
+          "signature": "const PAGE_ENTRY_MASK: usize = Self::PAGE_ENTRIES - 1;"
+        },
+        {
+          "name": "PAGE_NEGATIVE_MASK",
+          "qualified_name": "PAGE_NEGATIVE_MASK",
+          "kind": "constant",
+          "start_line": 69,
+          "end_line": 69,
+          "signature": "const PAGE_NEGATIVE_MASK: usize = !(Self::PAGE_ADDRESS_SIZE - 1) as usize;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SIZE",
+          "qualified_name": "ENTRY_ADDRESS_SIZE",
+          "kind": "constant",
+          "start_line": 71,
+          "end_line": 71,
+          "signature": "const ENTRY_ADDRESS_SIZE: usize = 1 << Self::ENTRY_ADDRESS_WIDTH;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_MASK",
+          "qualified_name": "ENTRY_ADDRESS_MASK",
+          "kind": "constant",
+          "start_line": 72,
+          "end_line": 72,
+          "signature": "const ENTRY_ADDRESS_MASK: usize = Self::ENTRY_ADDRESS_SIZE - 1;"
+        },
+        {
+          "name": "ENTRY_FLAGS_MASK",
+          "qualified_name": "ENTRY_FLAGS_MASK",
+          "kind": "constant",
+          "start_line": 73,
+          "end_line": 73,
+          "signature": "const ENTRY_FLAGS_MASK: usize = !(Self::ENTRY_ADDRESS_MASK << Self::ENTRY_ADDRESS_SHIFT);"
+        },
+        {
+          "name": "read",
+          "qualified_name": "read",
+          "kind": "function",
+          "start_line": 78,
+          "end_line": 80,
+          "signature": "unsafe fn read<T>(address: VirtualAddress) -> T {"
+        },
+        {
+          "name": "write",
+          "qualified_name": "write",
+          "kind": "function",
+          "start_line": 83,
+          "end_line": 85,
+          "signature": "unsafe fn write<T>(address: VirtualAddress, value: T) {"
+        },
+        {
+          "name": "write_bytes",
+          "qualified_name": "write_bytes",
+          "kind": "function",
+          "start_line": 88,
+          "end_line": 90,
+          "signature": "unsafe fn write_bytes(address: VirtualAddress, value: u8, count: usize) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "invalidate_all",
+          "kind": "function",
+          "start_line": 95,
+          "end_line": 100,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "phys_to_virt",
+          "qualified_name": "phys_to_virt",
+          "kind": "function",
+          "start_line": 107,
+          "end_line": 112,
+          "signature": "unsafe fn phys_to_virt(phys: PhysicalAddress) -> VirtualAddress {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.014659538Z"
+    },
+    "src/lib.rs": {
+      "relative_path": "src/lib.rs",
+      "language": "rust",
+      "size_bytes": 2030,
+      "line_count": 90,
+      "content_hash": "88150c92de05c0a6f47aceae0edb969e500769e2cec0ac32886000f05b6cceb0",
+      "symbols": [
+        {
+          "name": "allocator",
+          "qualified_name": "allocator",
+          "kind": "module",
+          "start_line": 5,
+          "end_line": 5,
+          "signature": "mod allocator;"
+        },
+        {
+          "name": "arch",
+          "qualified_name": "arch",
+          "kind": "module",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "mod arch;"
+        },
+        {
+          "name": "page",
+          "qualified_name": "page",
+          "kind": "module",
+          "start_line": 7,
+          "end_line": 7,
+          "signature": "mod page;"
+        },
+        {
+          "name": "personality",
+          "qualified_name": "personality",
+          "kind": "module",
+          "start_line": 8,
+          "end_line": 8,
+          "signature": "pub mod personality;"
+        },
+        {
+          "name": "simd",
+          "qualified_name": "simd",
+          "kind": "module",
+          "start_line": 9,
+          "end_line": 9,
+          "signature": "pub mod simd;"
+        },
+        {
+          "name": "KILOBYTE",
+          "qualified_name": "KILOBYTE",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "pub const KILOBYTE: usize = 1024;"
+        },
+        {
+          "name": "MEGABYTE",
+          "qualified_name": "MEGABYTE",
+          "kind": "constant",
+          "start_line": 12,
+          "end_line": 12,
+          "signature": "pub const MEGABYTE: usize = KILOBYTE * 1024;"
+        },
+        {
+          "name": "GIGABYTE",
+          "qualified_name": "GIGABYTE",
+          "kind": "constant",
+          "start_line": 13,
+          "end_line": 13,
+          "signature": "pub const GIGABYTE: usize = MEGABYTE * 1024;"
+        },
+        {
+          "name": "TERABYTE",
+          "qualified_name": "TERABYTE",
+          "kind": "constant",
+          "start_line": 15,
+          "end_line": 15,
+          "signature": "pub const TERABYTE: usize = GIGABYTE * 1024;"
+        },
+        {
+          "name": "TableKind",
+          "qualified_name": "TableKind",
+          "kind": "enum",
+          "start_line": 20,
+          "end_line": 25,
+          "signature": "pub enum TableKind {"
+        },
+        {
+          "name": "PhysicalAddress",
+          "qualified_name": "PhysicalAddress",
+          "kind": "struct",
+          "start_line": 30,
+          "end_line": 30,
+          "signature": "pub struct PhysicalAddress(usize);"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl PhysicalAddress::new",
+          "kind": "method",
+          "start_line": 34,
+          "end_line": 36,
+          "signature": "pub const fn new(address: usize) -> Self {"
+        },
+        {
+          "name": "data",
+          "qualified_name": "impl PhysicalAddress::data",
+          "kind": "method",
+          "start_line": 39,
+          "end_line": 41,
+          "signature": "pub fn data(&self) -> usize {"
+        },
+        {
+          "name": "add",
+          "qualified_name": "impl PhysicalAddress::add",
+          "kind": "method",
+          "start_line": 44,
+          "end_line": 46,
+          "signature": "pub fn add(self, offset: usize) -> Self {"
+        },
+        {
+          "name": "VirtualAddress",
+          "qualified_name": "VirtualAddress",
+          "kind": "struct",
+          "start_line": 52,
+          "end_line": 52,
+          "signature": "pub struct VirtualAddress(usize);"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl VirtualAddress::new",
+          "kind": "method",
+          "start_line": 56,
+          "end_line": 58,
+          "signature": "pub const fn new(address: usize) -> Self {"
+        },
+        {
+          "name": "data",
+          "qualified_name": "impl VirtualAddress::data",
+          "kind": "method",
+          "start_line": 61,
+          "end_line": 63,
+          "signature": "pub fn data(&self) -> usize {"
+        },
+        {
+          "name": "add",
+          "qualified_name": "impl VirtualAddress::add",
+          "kind": "method",
+          "start_line": 66,
+          "end_line": 68,
+          "signature": "pub fn add(self, offset: usize) -> Self {"
+        },
+        {
+          "name": "kind",
+          "qualified_name": "impl VirtualAddress::kind",
+          "kind": "method",
+          "start_line": 71,
+          "end_line": 77,
+          "signature": "pub fn kind(&self) -> TableKind {"
+        },
+        {
+          "name": "fmt",
+          "qualified_name": "impl core::fmt::Debug for VirtualAddress::fmt",
+          "kind": "method",
+          "start_line": 80,
+          "end_line": 82,
+          "signature": "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {"
+        },
+        {
+          "name": "MemoryArea",
+          "qualified_name": "MemoryArea",
+          "kind": "struct",
+          "start_line": 86,
+          "end_line": 90,
+          "signature": "pub struct MemoryArea {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.003377671Z"
+    },
+    "src/arch/x86.rs": {
+      "relative_path": "src/arch/x86.rs",
+      "language": "rust",
+      "size_bytes": 2749,
+      "line_count": 81,
+      "content_hash": "e70e8664d286cde89383ab2b360e2291fd76619ea73832a2a948429b05c43060",
+      "symbols": [
+        {
+          "name": "X86Arch",
+          "qualified_name": "X86Arch",
+          "kind": "struct",
+          "start_line": 7,
+          "end_line": 7,
+          "signature": "pub struct X86Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for X86Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for X86Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 11,
+          "end_line": 11,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 10;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for X86Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 12,
+          "end_line": 12,
+          "signature": "const PAGE_LEVELS: usize = 2;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 14,
+          "end_line": 14,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 20;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 15,
+          "end_line": 15,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 16,
+          "end_line": 16,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT | Self::ENTRY_FLAG_READWRITE;"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 17,
+          "end_line": 17,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 18,
+          "end_line": 18,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 19,
+          "end_line": 19,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 1 << 1;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 2;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 21,
+          "end_line": 21,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 7;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 22,
+          "end_line": 22,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 1 << 8;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 25,
+          "end_line": 25,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for X86Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 26,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 1 << 7;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for X86Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 28,
+          "end_line": 28,
+          "signature": "const PHYS_OFFSET: usize = 0x8000_0000;"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for X86Arch::init",
+          "kind": "method",
+          "start_line": 30,
+          "end_line": 33,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for X86Arch::invalidate",
+          "kind": "method",
+          "start_line": 36,
+          "end_line": 38,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for X86Arch::table",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 45,
+          "signature": "unsafe fn table(_table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for X86Arch::set_table",
+          "kind": "method",
+          "start_line": 48,
+          "end_line": 50,
+          "signature": "unsafe fn set_table(_table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for X86Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 52,
+          "end_line": 55,
+          "signature": "fn virt_is_valid(_address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 59,
+          "end_line": 81,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 64,
+          "end_line": 80,
+          "signature": "fn constants() {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.009184829Z"
+    },
+    "src/arch/aarch64_lpa2.rs": {
+      "relative_path": "src/arch/aarch64_lpa2.rs",
+      "language": "rust",
+      "size_bytes": 6050,
+      "line_count": 181,
+      "content_hash": "d77a08c9f5fc3018e1973cb75b99bd3d7e32fc8486ef4618b8ef92e13ba8b63d",
+      "symbols": [
+        {
+          "name": "AArch64Lpa2Arch",
+          "qualified_name": "AArch64Lpa2Arch",
+          "kind": "struct",
+          "start_line": 15,
+          "end_line": 15,
+          "signature": "pub struct AArch64Lpa2Arch;"
+        },
+        {
+          "name": "PAGE_SHIFT",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::PAGE_SHIFT",
+          "kind": "constant",
+          "start_line": 18,
+          "end_line": 18,
+          "signature": "const PAGE_SHIFT: usize = 12;"
+        },
+        {
+          "name": "PAGE_ENTRY_SHIFT",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::PAGE_ENTRY_SHIFT",
+          "kind": "constant",
+          "start_line": 19,
+          "end_line": 19,
+          "signature": "const PAGE_ENTRY_SHIFT: usize = 9;"
+        },
+        {
+          "name": "PAGE_LEVELS",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::PAGE_LEVELS",
+          "kind": "constant",
+          "start_line": 20,
+          "end_line": 20,
+          "signature": "const PAGE_LEVELS: usize = 4;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_WIDTH",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_ADDRESS_WIDTH",
+          "kind": "constant",
+          "start_line": 23,
+          "end_line": 23,
+          "signature": "const ENTRY_ADDRESS_WIDTH: usize = 52;"
+        },
+        {
+          "name": "ENTRY_ADDRESS_SHIFT",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_ADDRESS_SHIFT",
+          "kind": "constant",
+          "start_line": 24,
+          "end_line": 24,
+          "signature": "const ENTRY_ADDRESS_SHIFT: usize = 12;"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_PAGE",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_DEFAULT_PAGE",
+          "kind": "constant",
+          "start_line": 26,
+          "end_line": 29,
+          "signature": "const ENTRY_FLAG_DEFAULT_PAGE: usize = Self::ENTRY_FLAG_PRESENT"
+        },
+        {
+          "name": "ENTRY_FLAG_DEFAULT_TABLE",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_DEFAULT_TABLE",
+          "kind": "constant",
+          "start_line": 30,
+          "end_line": 33,
+          "signature": "const ENTRY_FLAG_DEFAULT_TABLE: usize = Self::ENTRY_FLAG_PRESENT"
+        },
+        {
+          "name": "ENTRY_FLAG_PRESENT",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_PRESENT",
+          "kind": "constant",
+          "start_line": 35,
+          "end_line": 35,
+          "signature": "const ENTRY_FLAG_PRESENT: usize = 1 << 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_READONLY",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_READONLY",
+          "kind": "constant",
+          "start_line": 36,
+          "end_line": 36,
+          "signature": "const ENTRY_FLAG_READONLY: usize = 1 << 7;"
+        },
+        {
+          "name": "ENTRY_FLAG_READWRITE",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_READWRITE",
+          "kind": "constant",
+          "start_line": 37,
+          "end_line": 37,
+          "signature": "const ENTRY_FLAG_READWRITE: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_PAGE_USER",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_PAGE_USER",
+          "kind": "constant",
+          "start_line": 38,
+          "end_line": 38,
+          "signature": "const ENTRY_FLAG_PAGE_USER: usize = 1 << 6;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_EXEC",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_NO_EXEC",
+          "kind": "constant",
+          "start_line": 39,
+          "end_line": 39,
+          "signature": "const ENTRY_FLAG_NO_EXEC: usize = 0b11 << 53;"
+        },
+        {
+          "name": "ENTRY_FLAG_EXEC",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_EXEC",
+          "kind": "constant",
+          "start_line": 40,
+          "end_line": 40,
+          "signature": "const ENTRY_FLAG_EXEC: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_GLOBAL",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_GLOBAL",
+          "kind": "constant",
+          "start_line": 41,
+          "end_line": 41,
+          "signature": "const ENTRY_FLAG_GLOBAL: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_NO_GLOBAL",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_NO_GLOBAL",
+          "kind": "constant",
+          "start_line": 42,
+          "end_line": 42,
+          "signature": "const ENTRY_FLAG_NO_GLOBAL: usize = 1 << 11;"
+        },
+        {
+          "name": "ENTRY_FLAG_WRITE_COMBINING",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_WRITE_COMBINING",
+          "kind": "constant",
+          "start_line": 43,
+          "end_line": 43,
+          "signature": "const ENTRY_FLAG_WRITE_COMBINING: usize = 0;"
+        },
+        {
+          "name": "ENTRY_FLAG_HUGE",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::ENTRY_FLAG_HUGE",
+          "kind": "constant",
+          "start_line": 44,
+          "end_line": 44,
+          "signature": "const ENTRY_FLAG_HUGE: usize = 1 << 55;"
+        },
+        {
+          "name": "PHYS_OFFSET",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::PHYS_OFFSET",
+          "kind": "constant",
+          "start_line": 47,
+          "end_line": 47,
+          "signature": "const PHYS_OFFSET: usize = 0xFFFF_8000_0000_0000;"
+        },
+        {
+          "name": "flags_to_huge",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::flags_to_huge",
+          "kind": "method",
+          "start_line": 49,
+          "end_line": 52,
+          "signature": "fn flags_to_huge(flags: usize) -> usize {"
+        },
+        {
+          "name": "init",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::init",
+          "kind": "method",
+          "start_line": 54,
+          "end_line": 57,
+          "signature": "unsafe fn init() -> &'static [MemoryArea] {"
+        },
+        {
+          "name": "invalidate",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::invalidate",
+          "kind": "method",
+          "start_line": 60,
+          "end_line": 71,
+          "signature": "unsafe fn invalidate(address: VirtualAddress) {"
+        },
+        {
+          "name": "invalidate_all",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::invalidate_all",
+          "kind": "method",
+          "start_line": 74,
+          "end_line": 78,
+          "signature": "unsafe fn invalidate_all() {"
+        },
+        {
+          "name": "table",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::table",
+          "kind": "method",
+          "start_line": 81,
+          "end_line": 95,
+          "signature": "unsafe fn table(table_kind: TableKind) -> PhysicalAddress {"
+        },
+        {
+          "name": "set_table",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::set_table",
+          "kind": "method",
+          "start_line": 98,
+          "end_line": 116,
+          "signature": "unsafe fn set_table(table_kind: TableKind, address: PhysicalAddress) {"
+        },
+        {
+          "name": "virt_is_valid",
+          "qualified_name": "impl Arch for AArch64Lpa2Arch::virt_is_valid",
+          "kind": "method",
+          "start_line": 118,
+          "end_line": 124,
+          "signature": "fn virt_is_valid(address: VirtualAddress) -> bool {"
+        },
+        {
+          "name": "tests",
+          "qualified_name": "tests",
+          "kind": "module",
+          "start_line": 128,
+          "end_line": 181,
+          "signature": "mod tests {"
+        },
+        {
+          "name": "constants",
+          "qualified_name": "constants",
+          "kind": "function",
+          "start_line": 133,
+          "end_line": 144,
+          "signature": "fn constants() {"
+        },
+        {
+          "name": "is_canonical",
+          "qualified_name": "is_canonical",
+          "kind": "function",
+          "start_line": 147,
+          "end_line": 180,
+          "signature": "fn is_canonical() {"
+        },
+        {
+          "name": "yes",
+          "qualified_name": "yes",
+          "kind": "function",
+          "start_line": 149,
+          "end_line": 155,
+          "signature": "fn yes(addr: usize) {"
+        },
+        {
+          "name": "no",
+          "qualified_name": "no",
+          "kind": "function",
+          "start_line": 158,
+          "end_line": 164,
+          "signature": "fn no(addr: usize) {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.010278346Z"
+    },
+    "README.md": {
+      "relative_path": "README.md",
+      "language": "markdown",
+      "size_bytes": 187,
+      "line_count": 4,
+      "content_hash": "465dd5ebdd346b7b64ff20eb05d218f07992d36c5f903edaa80b87a3bd292237",
+      "symbols": [
+        {
+          "name": "Redox Memory Management",
+          "qualified_name": "Redox Memory Management",
+          "kind": "module",
+          "start_line": 1,
+          "end_line": 2,
+          "signature": "# Redox Memory Management"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.002812509Z"
+    },
+    "src/allocator/frame/mod.rs": {
+      "relative_path": "src/allocator/frame/mod.rs",
+      "language": "rust",
+      "size_bytes": 1889,
+      "line_count": 83,
+      "content_hash": "d673a0b90e5b713b1d691af3090d7549b932e2d2a3b17cd968ab751a315556ad",
+      "symbols": [
+        {
+          "name": "buddy",
+          "qualified_name": "buddy",
+          "kind": "module",
+          "start_line": 5,
+          "end_line": 5,
+          "signature": "mod buddy;"
+        },
+        {
+          "name": "bump",
+          "qualified_name": "bump",
+          "kind": "module",
+          "start_line": 6,
+          "end_line": 6,
+          "signature": "mod bump;"
+        },
+        {
+          "name": "FrameCount",
+          "qualified_name": "FrameCount",
+          "kind": "struct",
+          "start_line": 10,
+          "end_line": 10,
+          "signature": "pub struct FrameCount(usize);"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl FrameCount::new",
+          "kind": "method",
+          "start_line": 13,
+          "end_line": 15,
+          "signature": "pub fn new(count: usize) -> Self {"
+        },
+        {
+          "name": "data",
+          "qualified_name": "impl FrameCount::data",
+          "kind": "method",
+          "start_line": 17,
+          "end_line": 19,
+          "signature": "pub fn data(&self) -> usize {"
+        },
+        {
+          "name": "FrameUsage",
+          "qualified_name": "FrameUsage",
+          "kind": "struct",
+          "start_line": 23,
+          "end_line": 26,
+          "signature": "pub struct FrameUsage {"
+        },
+        {
+          "name": "new",
+          "qualified_name": "impl FrameUsage::new",
+          "kind": "method",
+          "start_line": 29,
+          "end_line": 31,
+          "signature": "pub fn new(used: FrameCount, total: FrameCount) -> Self {"
+        },
+        {
+          "name": "used",
+          "qualified_name": "impl FrameUsage::used",
+          "kind": "method",
+          "start_line": 33,
+          "end_line": 35,
+          "signature": "pub fn used(&self) -> FrameCount {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl FrameUsage::free",
+          "kind": "method",
+          "start_line": 37,
+          "end_line": 39,
+          "signature": "pub fn free(&self) -> FrameCount {"
+        },
+        {
+          "name": "total",
+          "qualified_name": "impl FrameUsage::total",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 43,
+          "signature": "pub fn total(&self) -> FrameCount {"
+        },
+        {
+          "name": "FrameAllocator",
+          "qualified_name": "FrameAllocator",
+          "kind": "trait",
+          "start_line": 46,
+          "end_line": 62,
+          "signature": "pub trait FrameAllocator {"
+        },
+        {
+          "name": "allocate_one",
+          "qualified_name": "allocate_one",
+          "kind": "function",
+          "start_line": 51,
+          "end_line": 53,
+          "signature": "unsafe fn allocate_one(&mut self) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free_one",
+          "qualified_name": "free_one",
+          "kind": "function",
+          "start_line": 55,
+          "end_line": 59,
+          "signature": "unsafe fn free_one(&mut self, address: PhysicalAddress) {"
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "impl FrameAllocator for &mut T::allocate",
+          "kind": "method",
+          "start_line": 68,
+          "end_line": 70,
+          "signature": "unsafe fn allocate(&mut self, count: FrameCount) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free",
+          "qualified_name": "impl FrameAllocator for &mut T::free",
+          "kind": "method",
+          "start_line": 71,
+          "end_line": 73,
+          "signature": "unsafe fn free(&mut self, address: PhysicalAddress, count: FrameCount) {"
+        },
+        {
+          "name": "allocate_one",
+          "qualified_name": "impl FrameAllocator for &mut T::allocate_one",
+          "kind": "method",
+          "start_line": 74,
+          "end_line": 76,
+          "signature": "unsafe fn allocate_one(&mut self) -> Option<PhysicalAddress> {"
+        },
+        {
+          "name": "free_one",
+          "qualified_name": "impl FrameAllocator for &mut T::free_one",
+          "kind": "method",
+          "start_line": 77,
+          "end_line": 79,
+          "signature": "unsafe fn free_one(&mut self, address: PhysicalAddress) {"
+        },
+        {
+          "name": "usage",
+          "qualified_name": "impl FrameAllocator for &mut T::usage",
+          "kind": "method",
+          "start_line": 80,
+          "end_line": 82,
+          "signature": "unsafe fn usage(&self) -> FrameUsage {"
+        }
+      ],
+      "last_scanned_at": "2026-12-03T08:18:20.019817235Z"
+    }
+  },
+  "total_symbols": 617,
+  "last_updated": "2026-12-03T08:18:20.022010206Z"
+}
